@@ -23,8 +23,16 @@ Cifras verificadas el 2026-12-29 (medidas sobre esta misma copia):
   módulos.
 - `verify/verify_cubediff.lean` → exit 0; cobertura y disjunción de `cubeDiff` para todos
   los pares de patrones con `n = 1..4` (9, 81, 729, 6561 pares), 0 fallos.
-- CI: `.github/workflows/build.yml` (build + auditoría + barrido). **No ejecutado aún** en
-  GitHub Actions.
+- CI: `.github/workflows/build.yml` (build + auditoría + barrido). **Ejecutado el
+  2026-12-29 en GitHub Actions y en verde** (job `lean`, 1 m 38 s): `Build completed
+  successfully (85 jobs)`, `declaraciones auditadas: 1352`, `lineas con axiomas distintos
+  de los tres estandar: 0`, sin fallos en el barrido de `CubeDiff`.
+- Repositorio: `maxtuno/Riveros`, **PRIVATE** (comprobado por API el 2026-12-29). El
+  contenido anterior del remoto (un informe de mercado del arte: 7 PNG + un README) fue
+  reemplazado por esta biblioteca en el push de `0d7ffde`; se conservó una copia local del
+  contenido anterior fuera de este repositorio.
+- Licencia: propietaria, todos los derechos reservados (`LICENSE.txt`, idéntica al
+  `LICENSE.txt` de `riveros_obras_completas`).
 
 ---
 

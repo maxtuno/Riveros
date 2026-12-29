@@ -151,9 +151,12 @@ Nada de esto se reclama como probado; el detalle está en [`docs/ESTADO.md`](doc
 └── lean-toolchain        leanprover/lean4:v4.37.1
 ```
 
-Hay un workflow de CI en `.github/workflows/build.yml` (`lake build` + auditoría de
-axiomas en cada push). **No se ha ejecutado todavía** en GitHub Actions: sin red no se pudo
-probar; lo que sí está probado localmente es el build y la auditoría a mano.
+Hay un workflow de CI en `.github/workflows/build.yml` que en cada push repite la
+verificación (`lake build` + auditoría de axiomas + barrido de `CubeDiff`) y falla si
+aparece `sorryAx`, un axioma fuera de los tres estándar o un par con fallos. Ejecutado el
+2026-12-29 en GitHub Actions: **verde** (`lean` en 1 m 38 s), con
+`declaraciones auditadas: 1352`, `lineas con axiomas distintos de los tres estandar: 0` y
+`Build completed successfully (85 jobs)`.
 
 ## De dónde nace
 
