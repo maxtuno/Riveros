@@ -181,11 +181,12 @@ Capa **algebraica y discreta** del tratado *Fisica Riveriana*, en `ℚ`/`ℤ`/`L
   `indice_uno`, `indice_menos_uno`, **`indice_no_nulo_iff_cambio`** (Teo. 4.3, Cor. 4.4,
   Teo. C.2).
 
-Capa **analítica** (`analitico/`, requiere Mathlib; fuera de `lake build`):
+Capa **analítica** (`analitico/`, lib `Analitico`; importa Mathlib `v4.37.1`):
 `FisicaAnalitica.lean` (328 líneas, 21 teoremas: Lema 3.5 BPS, Lema 4.2 modos cero,
 solitón, softmax en `ℝ`) e `IndiceFredholm.lean` (328 líneas, 23 teoremas: `kerQ_unico`,
 núcleos disjuntos, `indice_formula_C2`, `∫ cosh^{−2m} < ∞`, `teorema_C2_soliton`).
-Ambos auditados (37 y 28 `#print axioms`) con los mismos tres axiomas estándar.
+Ambos auditados (34 y 28 `#print axioms`) con los mismos tres axiomas estándar.
+`lake build Analitico` → exit 0, 5 845 jobs.
 
 **No** se formaliza ni se reclama: teoría de operadores de Fredholm sobre `H¹(ℝ) → L²(ℝ)`,
 no normalizabilidad de `ψ₋` en el solitón, reducción de Schur con gap (ap. D), `D_KL`
@@ -218,5 +219,6 @@ negabinario (`wval`, `wval_horner`, `wval_eq_pn`, `wval_inj`).
 4. **Física riveriana y Computación clónica**: los enunciados de Lean son *traducciones* al
    lenguaje discreto. `[DEMOSTRADO]` se refiere al enunciado de Lean escrito; su lectura
    como el resultado del tratado es `[MODELO]`.
-5. **Sin Mathlib**: todo lo de `Riveros/` importa sólo `Init`. `analitico/` es la única
-   parte que necesita Mathlib y queda fuera de `lake build`.
+5. **Mathlib**: todo lo de `Riveros/` importa sólo `Init`. `analitico/` es la única parte
+   que necesita Mathlib (`v4.37.1`): es la lib `Analitico` (`lake build Analitico`) y queda
+   fuera de `defaultTargets`, así que `lake build` compila sólo `Riveros`.

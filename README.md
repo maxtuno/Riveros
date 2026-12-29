@@ -17,7 +17,8 @@ Biblioteca de matemática formal verificada por el núcleo de Lean 4.
 | declaraciones auditadas con `#print axioms` | 1 352 (los 1 250 teoremas/lemas + 102 definiciones) |
 | axiomas que aparecen | `propext`, `Classical.choice`, `Quot.sound` (los tres estándar de Lean) |
 | toolchain | `leanprover/lean4:v4.37.1` |
-| dependencias | ninguna (`Init`); `analitico/` requiere Mathlib |
+| versión | `v0.1.0` |
+| dependencias | `Init` para `Riveros/`; Mathlib `v4.37.1` para `analitico/` |
 | licencia | propietaria, todos los derechos reservados ([`LICENSE.txt`](LICENSE.txt)) |
 
 ---
@@ -55,8 +56,11 @@ El consumidor necesita la misma toolchain (`leanprover/lean4:v4.37.1`, fijada en
 
 ## Verificación reproducible
 
+La primera vez, con red: `lake exe cache get` (oleans de Mathlib) y `lake build`.
+
 ```bash
 lake build                                # 40 módulos + raíz → 85 jobs, exit 0
+lake build Analitico                      # capa analítica (Mathlib) → 5 845 jobs, exit 0
 lake env lean verify/check_axioms.lean    # 1 352 #print axioms, exit 0
 lake env lean verify/verify_cubediff.lean # barrido exhaustivo de CubeDiff, exit 0
 ```
@@ -72,8 +76,10 @@ lake env lean verify/verify_cubediff.lean # barrido exhaustivo de CubeDiff, exit
 - `lake build` emite 197 avisos de estilo (deprecaciones `if_pos`/`if_neg` y argumentos
   `simp` sin usar, todos en módulos tempranos): deuda de estilo, no toca enunciados ni
   axiomas.
-- La capa analítica (`analitico/`) requiere Mathlib y se compila aparte, con la misma
-  toolchain.
+- La capa analítica (`analitico/`) es la lib `Analitico`, que importa Mathlib `v4.37.1`
+  (`lake build Analitico`); sus dos auditorías, `analitico/check_axioms_analitico.lean`
+  (34 `#print axioms`) y `analitico/check_axioms_indice.lean` (28), salen con los mismos
+  tres axiomas y sin `sorryAx`.
 
 ## Qué hay
 
@@ -131,7 +137,7 @@ El detalle está en [`docs/ESTADO.md`](docs/ESTADO.md).
 ├── Riveros.lean          raíz: importa los 40 módulos
 ├── Riveros/              40 módulos (22 669 líneas, 1 250 teoremas, 373 definiciones)
 ├── verify/               check_axioms.lean (1 352 #print axioms) + barridos de CubeDiff
-├── analitico/            capa analítica de Fisica riveriana (requiere Mathlib)
+├── analitico/            capa analítica de Fisica riveriana (lib `Analitico`, Mathlib)
 ├── figures/              mapa de la obra (TikZ + PDF + PNG, es/en)
 ├── docs/ESTADO.md        estado ítem por ítem: qué hay y qué falta
 ├── LICENSE.txt           licencia propietaria (Oscar Riveros, 2026)
@@ -200,7 +206,8 @@ Formal mathematics library verified by the Lean 4 kernel.
 | declarations audited with `#print axioms` | 1 352 (the 1 250 theorems/lemmas + 102 definitions) |
 | axioms that appear | `propext`, `Classical.choice`, `Quot.sound` (the three standard Lean axioms) |
 | toolchain | `leanprover/lean4:v4.37.1` |
-| dependencies | none (`Init`); `analitico/` requires Mathlib |
+| version | `v0.1.0` |
+| dependencies | `Init` for `Riveros/`; Mathlib `v4.37.1` for `analitico/` |
 | license | proprietary, all rights reserved ([`LICENSE.txt`](LICENSE.txt)) |
 
 ---
@@ -238,8 +245,11 @@ The consumer needs the same toolchain (`leanprover/lean4:v4.37.1`, pinned in
 
 ## Reproducible verification
 
+First time, with network: `lake exe cache get` (Mathlib oleans) and `lake build`.
+
 ```bash
 lake build                                # 40 modules + root → 85 jobs, exit 0
+lake build Analitico                      # analytic layer (Mathlib) → 5 845 jobs, exit 0
 lake env lean verify/check_axioms.lean    # 1 352 #print axioms, exit 0
 lake env lean verify/verify_cubediff.lean # exhaustive CubeDiff sweep, exit 0
 ```
@@ -254,8 +264,10 @@ lake env lean verify/verify_cubediff.lean # exhaustive CubeDiff sweep, exit 0
   `partial`, `axiom`, `implemented_by`, `extern`, `set_option`, `#eval` in the 40 modules.
 - `lake build` emits 197 style warnings (deprecated `if_pos`/`if_neg` and unused `simp`
   arguments, all in early modules): style debt, it touches neither statements nor axioms.
-- The analytic layer (`analitico/`) requires Mathlib and is compiled separately, with the
-  same toolchain.
+- The analytic layer (`analitico/`) is the `Analitico` lib, which imports Mathlib `v4.37.1`
+  (`lake build Analitico`); its two audits, `analitico/check_axioms_analitico.lean`
+  (34 `#print axioms`) and `analitico/check_axioms_indice.lean` (28), come out with the
+  same three axioms and no `sorryAx`.
 
 ## What's in it
 
@@ -313,7 +325,7 @@ Details are in [`docs/ESTADO.md`](docs/ESTADO.md).
 ├── Riveros.lean          root: imports the 40 modules
 ├── Riveros/              40 modules (22 669 lines, 1 250 theorems, 373 definitions)
 ├── verify/               check_axioms.lean (1 352 #print axioms) + CubeDiff sweeps
-├── analitico/            analytic layer of Riverian Physics (requires Mathlib)
+├── analitico/            analytic layer of Riverian Physics (lib `Analitico`, Mathlib)
 ├── figures/              map of the work (TikZ + PDF + PNG, es/en)
 ├── docs/ESTADO.md        item-by-item status: what's in, what's missing
 ├── LICENSE.txt           proprietary license (Oscar Riveros, 2026)
