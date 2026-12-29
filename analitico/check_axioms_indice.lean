@@ -1,0 +1,30 @@
+import IndiceFredholm
+
+#print axioms Riveros.Fisica.Analitico.esSolucionQ
+#print axioms Riveros.Fisica.Analitico.esSolucionQdag
+#print axioms Riveros.Fisica.Analitico.psiPlus_hasDerivAt
+#print axioms Riveros.Fisica.Analitico.psiMinus_hasDerivAt
+#print axioms Riveros.Fisica.Analitico.psiPlus_ne_zero
+#print axioms Riveros.Fisica.Analitico.deriv_ratio_cero
+#print axioms Riveros.Fisica.Analitico.kerQ_unico
+#print axioms Riveros.Fisica.Analitico.kerQ_kerQdag_cero
+#print axioms Riveros.Fisica.Analitico.kerQ_kerQdag_nulo
+#print axioms Riveros.Fisica.Analitico.sgnR
+#print axioms Riveros.Fisica.Analitico.sgnR_pos
+#print axioms Riveros.Fisica.Analitico.sgnR_neg
+#print axioms Riveros.Fisica.Analitico.indice_formula_C2
+#print axioms Riveros.Fisica.Analitico.indice_formula_C2_invertido
+#print axioms Riveros.Fisica.Analitico.cuadradoIntegrable
+#print axioms Riveros.Fisica.Analitico.indiceModelo
+#print axioms Riveros.Fisica.Analitico.continuous_tanh
+#print axioms Riveros.Fisica.Analitico.continuous_Mtanh
+#print axioms Riveros.Fisica.Analitico.integral_tanh
+#print axioms Riveros.Fisica.Analitico.integralM_Mtanh
+#print axioms Riveros.Fisica.Analitico.psiPlus_Mtanh
+#print axioms Riveros.Fisica.Analitico.cosh_ge_exp
+#print axioms Riveros.Fisica.Analitico.cosh_ge_exp_neg
+#print axioms Riveros.Fisica.Analitico.psiSoliton_sq
+#print axioms Riveros.Fisica.Analitico.exponente_cota_pos
+#print axioms Riveros.Fisica.Analitico.exponente_cota_neg
+#print axioms Riveros.Fisica.Analitico.cuadradoIntegrable_psiSoliton
+#print axioms Riveros.Fisica.Analitico.teorema_C2_soliton

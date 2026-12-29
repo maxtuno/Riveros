@@ -1,0 +1,36 @@
+import FisicaAnalitica
+
+#print axioms Riveros.Fisica.Analitico.cosh_ne_zero
+#print axioms Riveros.Fisica.Analitico.hasDerivAt_tanh
+#print axioms Riveros.Fisica.Analitico.hasDerivAt_log_cosh
+#print axioms Riveros.Fisica.Analitico.cosh_rpow_eq
+#print axioms Riveros.Fisica.Analitico.integralM
+#print axioms Riveros.Fisica.Analitico.psiPlus
+#print axioms Riveros.Fisica.Analitico.psiMinus
+#print axioms Riveros.Fisica.Analitico.integralM_deriv
+#print axioms Riveros.Fisica.Analitico.psiPlus_deriv
+#print axioms Riveros.Fisica.Analitico.psiMinus_deriv
+#print axioms Riveros.Fisica.Analitico.Qop
+#print axioms Riveros.Fisica.Analitico.Qdag
+#print axioms Riveros.Fisica.Analitico.psiPlus_zero
+#print axioms Riveros.Fisica.Analitico.psiMinus_zero
+#print axioms Riveros.Fisica.Analitico.Upot
+#print axioms Riveros.Fisica.Analitico.W2
+#print axioms Riveros.Fisica.Analitico.W3
+#print axioms Riveros.Fisica.Analitico.hasDerivAt_Upot
+#print axioms Riveros.Fisica.Analitico.Upot_dos
+#print axioms Riveros.Fisica.Analitico.Lperp
+#print axioms Riveros.Fisica.Analitico.QQdag
+#print axioms Riveros.Fisica.Analitico.bps_factorizacion
+#print axioms Riveros.Fisica.Analitico.Mtanh
+#print axioms Riveros.Fisica.Analitico.psiSoliton
+#print axioms Riveros.Fisica.Analitico.psiSoliton_deriv
+#print axioms Riveros.Fisica.Analitico.psiSoliton_zero
+#print axioms Riveros.Fisica.Analitico.bogomolny_tanh
+#print axioms Riveros.Fisica.Analitico.softmaxR
+#print axioms Riveros.Fisica.Analitico.softmaxR_den_pos
+#print axioms Riveros.Fisica.Analitico.softmaxR_suma
+#print axioms Riveros.Fisica.Analitico.softmaxR_pos
+#print axioms Riveros.Fisica.Analitico.softmaxR_razon_primera
+#print axioms Riveros.Fisica.Analitico.softmaxR_razon_segunda
+#print axioms Riveros.Fisica.Analitico.softmaxR_inyectiva

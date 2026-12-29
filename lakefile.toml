@@ -1,0 +1,16 @@
+name = "riveros"
+version = "0.1.0"
+defaultTargets = ["Riveros"]
+
+# La biblioteca depende sólo del núcleo de Lean 4 (`Init`): no requiere Mathlib.
+# Para usarla desde otro proyecto, añadir en su `lakefile.toml`:
+#
+#   [[require]]
+#   name = "riveros"
+#   path = "../riveros-lean"
+#
+# y en el código: `import Riveros`.
+
+[[lean_lib]]
+name = "Riveros"
+roots = ["Riveros"]

@@ -1,0 +1,31 @@
+name: build
+
+# Verificación en CI. NO ejecutado todavía en GitHub Actions (sin red no se pudo probar);
+# los tres pasos sí están probados localmente a mano (ver README y docs/ESTADO.md).
+on: [push, pull_request]
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar elan (toolchain de lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: lake build
+        run: lake build
+
+      - name: Auditoria de axiomas (0 sorryAx)
+        run: |
+          lake env lean verify/check_axioms.lean > axioms.txt
+          if grep -q sorryAx axioms.txt; then
+            echo "sorryAx detectado en check_axioms.lean"; exit 1
+          fi
+          grep -c '#print' verify/check_axioms.lean || true
+
+      - name: Barrido de CubeDiff (0 fallos)
+        run: lake env lean verify/verify_cubediff.lean

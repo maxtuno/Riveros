@@ -1,0 +1,15 @@
+# Artefactos de compilación de Lake (se regeneran con `lake build`).
+/.lake/
+/build/
+
+# Artefactos sueltos de Lean.
+*.olean
+*.ilean
+*.trace
+
+# Artefactos de LaTeX (figuras).
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

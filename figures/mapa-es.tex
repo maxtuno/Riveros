@@ -1,0 +1,121 @@
+% Mapa de la obra — versión española (TikZ)
+% Se incluye con \input{figuras/mapa-es} dentro de un entorno figure.
+%
+% El objeto central es U(F) (la región prohibida). De él cuelgan:
+%   · cinco lenguajes de representación (Máscara binaria, Cubos disjuntos,
+%     Divisor primo, Walsh–Fourier, Medida y volumen),
+%   · dos elevaciones (HESS, Tensores),
+%   · un puente (log2, parcial <-> total),
+%   · dos ramas: Física riveriana y Computación clónica (obras derivadas del
+%     mismo objeto).
+%
+% Trazabilidad de las dos ramas nuevas (lemas formalizados en la librería Lean
+% `Riveros`, ver github.com/maxtuno/Riveros):
+%   Física riveriana : Riveros.Fisica.detG_simplecial, forma_cuadratica_positiva,
+%                      bifurcacion_sobre_critico, masa_critica_cuadrada,
+%                      residuo_cierre_cero_iff, indice_uno,
+%                      indice_no_nulo_iff_cambio.
+%   Computación clónica: Riveros.Clonic.selector_count, darwin_total,
+%                      massW_darwinIter_G, wval_inj, wval_eq_pn, runQ_all.
+\definecolor{azul}{HTML}{1F3A5F}
+\definecolor{dorado}{HTML}{B8912B}
+\definecolor{rojo}{HTML}{A33B3B}
+\definecolor{gris}{HTML}{5B6470}
+
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\tikzset{
+  box/.style={rounded corners=2.5pt, draw=azul, line width=0.7pt, fill=azul!7,
+    align=center, inner sep=3pt, font=\small\sffamily, text=black!90},
+  core/.style={box, fill=dorado!14, draw=dorado!85!black, minimum width=3.5cm},
+  iface/.style={box, fill=black!4, draw=azul!75, minimum width=3.2cm},
+  link/.style={box, fill=azul!4, minimum width=3.0cm},
+  rama/.style={box, fill=dorado!7, draw=dorado!70!black, minimum width=3.4cm},
+  badge/.style={circle, draw=azul, fill=white, line width=0.55pt, inner sep=1.2pt,
+    font=\scriptsize\bfseries\sffamily, minimum size=4.2mm, text=azul},
+  badgeR/.style={badge, draw=rojo, text=rojo},
+  badgeG/.style={badge, draw=gris, text=gris},
+  edge/.style={-{Stealth[length=2.1mm]}, draw=azul, line width=0.7pt},
+  edgeR/.style={-{Stealth[length=2.1mm]}, draw=rojo, line width=0.7pt, dashed},
+  edgeG/.style={-{Stealth[length=2.1mm]}, draw=gris, line width=0.7pt, dotted},
+  edgeD/.style={-{Stealth[length=2.1mm]}, draw=dorado!70!black, line width=0.7pt, dashed},
+  spoke/.style={-{Stealth[length=1.6mm]}, draw=gris!75, line width=0.5pt}
+}
+
+% nodos: objeto central
+\node[core] (U) at (8.0,5.30)
+  {\textbf{U(F)}\\[2pt]{\footnotesize la región prohibida: un solo objeto}};
+
+% lenguajes
+\node[link] (mask) at (4.70,6.90)
+  {\textbf{Máscara binaria}\\[1pt]{\footnotesize $S(F)$ · Ecuación SAT}};
+\node[link] (cube) at (11.30,6.90)
+  {\textbf{Cubos disjuntos}\\[1pt]{\footnotesize $\chi_\sqcup(U)$ · COVERTRACE}};
+\node[link] (prime) at (3.40,3.70)
+  {\textbf{Divisor primo}\\[1pt]{\footnotesize $N^\pm$, $M_F$, $P_n$ · FACT}};
+\node[link] (four) at (12.40,3.70)
+  {\textbf{Walsh--Fourier}\\[1pt]{\footnotesize coeficientes de Walsh}};
+\node[link] (meas) at (8.00,2.10)
+  {\textbf{Medida y volumen}\\[1pt]{\footnotesize $V_K(\Phi)$ · cGCNF}};
+
+% interfaces
+\node[iface] (hess) at (1.90,9.30)
+  {\textbf{HESS}\\[1pt]{\footnotesize MAX-LIN2 · umbral $B$}};
+\node[iface] (tens) at (14.10,9.30)
+  {\textbf{Tensores}\\[1pt]{\footnotesize ancho medio · CAT(0)}};
+\node[iface] (epi) at (13.90,1.00)
+  {\textbf{Geometría epistémica}\\[1pt]{\footnotesize $\kappa$ · SCE-IM · ECN}};
+
+% puente
+\node[core] (log) at (1.50,5.70)
+  {\textbf{$\log_2$}\\[1pt]{\footnotesize parcial $\leftrightarrow$ total}};
+
+% ramas: obras derivadas del mismo objeto
+\node[rama] (fis) at (3.20,-1.35)
+  {\textbf{Física riveriana}\\[1pt]{\footnotesize salto · simplex · Landau · índice 1D}};
+\node[rama] (clo) at (12.20,-1.35)
+  {\textbf{Computación clónica}\\[1pt]{\footnotesize replicadores · linaje · $w^{\mathrm{val}}$}};
+
+% radios al objeto central
+\draw[spoke] (U) -- (mask);
+\draw[spoke] (U) -- (cube);
+\draw[spoke] (U) -- (prime);
+\draw[spoke] (U) -- (four);
+\draw[spoke] (U) -- (meas);
+
+% leyes y puentes
+\draw[edge] (mask) to[bend left=20] node[midway, above, badge] {6} (cube);
+\draw[edge] (mask) -- node[midway, badge, right] {7} (prime);
+\draw[edge] (mask) -- node[pos=0.55, badge, left=1pt] {8} (log);
+\draw[edge] (prime) -- node[pos=0.5, badge, left=1pt] {9} (log);
+\draw[edgeR] (cube) -- node[pos=0.42, badgeR, left=2pt] {10} (tens);
+\draw[edge] (mask) -- node[midway, badge, right] {11} (hess);
+\draw[edge] (meas) -- node[midway, badge, above] {12} (epi);
+\draw[edgeG] (cube) to[bend left=40] node[pos=0.60, badgeG, right=1pt] {13} (epi);
+% 14: GET (Tensor Epistemic Geometry) - el precio de una etiqueta compartida es el ancho medio
+\draw[edge] (tens) to[bend left=22]
+  node[pos=0.50, badge, right=3pt] {14}
+  node[pos=0.76, right=3pt, font=\scriptsize\sffamily\itshape, text=azul] {GET} (epi);
+
+% las dos ramas bajan del objeto central (sin número: no son leyes del corpus,
+% son obras derivadas; la arista lleva el resultado que las ata al objeto)
+\draw[edgeD] (U) to[bend right=10]
+  node[pos=0.74, left=2pt, font=\scriptsize\sffamily\itshape, text=dorado!60!black]
+    {índice} (fis);
+\draw[edgeD] (U) to[bend left=10]
+  node[pos=0.74, right=2pt, font=\scriptsize\sffamily\itshape, text=dorado!60!black]
+    {$w^{\mathrm{val}}$} (clo);
+
+% leyenda
+\begin{scope}[xshift=0.25cm, yshift=-2.65cm, font=\scriptsize\sffamily]
+  \draw[edge, line width=0.7pt] (0,0) -- (0.55,0);
+  \node[right] at (0.60,0) {teorema};
+  \draw[edgeR] (1.95,0) -- (2.50,0);
+  \node[right] at (2.55,0) {frontera};
+  \draw[edgeG] (3.95,0) -- (4.50,0);
+  \node[right] at (4.55,0) {programa};
+  \draw[edgeD] (5.95,0) -- (6.50,0);
+  \node[right] at (6.55,0) {rama};
+\end{scope}
+\node[anchor=west, font=\scriptsize\itshape\sffamily, text=gris] at (0.25,-3.02)
+  {un objeto · cinco lenguajes · dos elevaciones · un puente · dos ramas};
+\end{tikzpicture}
