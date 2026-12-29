@@ -1,13 +1,12 @@
 # Riveros
 
-**Formalización en Lean 4 de las Obras de Oscar Riveros.**
+<a id="es"></a>**Español** · [English](#en)
 
-Biblioteca de matemática formal verificada por el núcleo de Lean 4: sin `sorry`, sin
-axiomas añadidos, sin dependencias (sólo el núcleo `Init`; **no** requiere Mathlib).
+## **Formalización del corpus de obra de Oscar Riveros.**
+
+Biblioteca de matemática formal verificada por el núcleo de Lean 4.
 
 ![Mapa de la obra](figures/mapa-es.png)
-
-*Versión en inglés de la figura: [`figures/mapa-en.png`](figures/mapa-en.png).*
 
 | métrica | valor |
 |---|---|
@@ -18,25 +17,12 @@ axiomas añadidos, sin dependencias (sólo el núcleo `Init`; **no** requiere Ma
 | declaraciones auditadas con `#print axioms` | 1 352 (los 1 250 teoremas/lemas + 102 definiciones) |
 | axiomas que aparecen | `propext`, `Classical.choice`, `Quot.sound` (los tres estándar de Lean) |
 | toolchain | `leanprover/lean4:v4.37.1` |
-| dependencias | ninguna (`Init`) |
+| dependencias | ninguna (`Init`); `analitico/` requiere Mathlib |
 | licencia | propietaria, todos los derechos reservados ([`LICENSE.txt`](LICENSE.txt)) |
-
-Cifras medidas el 2026-12-29: `lake build` exit 0 (85 jobs, 25 s desde cero),
-`verify/check_axioms.lean` exit 0 con 0 `sorryAx`.
-
-> **Nota de alcance.** Todo lo de `Riveros/` compila con `lake build` y sólo usa `Init`.
-> El directorio `analitico/` —la parte del tratado *Fisica Riveriana* que necesita `ℝ`,
-> derivadas e integrales— **sí** requiere Mathlib y queda **fuera** de `lake build`; ver
-> [`analitico/README.md`](analitico/README.md).
 
 ---
 
 ## Uso
-
-El repositorio es **privado** y el código es **propietario** (ver [Licencia](#licencia)):
-el acceso exige credenciales (SSH o un token de acceso personal) y el uso, la distribución
-o la modificación exigen permiso escrito del titular. Para quien tiene ese permiso, dos
-formas de usarlo desde otro proyecto Lean:
 
 ```bash
 # 1) copia local (recomendado si no hay credenciales configuradas en Lake)
@@ -86,6 +72,8 @@ lake env lean verify/verify_cubediff.lean # barrido exhaustivo de CubeDiff, exit
 - `lake build` emite 197 avisos de estilo (deprecaciones `if_pos`/`if_neg` y argumentos
   `simp` sin usar, todos en módulos tempranos): deuda de estilo, no toca enunciados ni
   axiomas.
+- La capa analítica (`analitico/`) requiere Mathlib y se compila aparte, con la misma
+  toolchain.
 
 ## Qué hay
 
@@ -111,9 +99,9 @@ Cada módulo cita en su cabecera la fuente exacta (documento, teorema) y el íte
 - **Cook–Levin**: `SAT` es NP-completo.
 - **GET / geometrías epistémicas**: la geometría del espacio de etiquetas (ancho medio, curvatura); es la parte bloqueada por Mathlib.
 
-## Qué falta
+## Qué falta aún / en progreso
 
-Nada de esto se reclama como probado; el detalle está en [`docs/ESTADO.md`](docs/ESTADO.md).
+El detalle está en [`docs/ESTADO.md`](docs/ESTADO.md).
 
 1. **Cook–Levin (`SAT` es NP-completo)** — la única pieza grande a medias. Cerrado:
    etapas 1–4b-4, es decir, el paso local de la máquina, la configuración como bits, la CNF
@@ -143,20 +131,13 @@ Nada de esto se reclama como probado; el detalle está en [`docs/ESTADO.md`](doc
 ├── Riveros.lean          raíz: importa los 40 módulos
 ├── Riveros/              40 módulos (22 669 líneas, 1 250 teoremas, 373 definiciones)
 ├── verify/               check_axioms.lean (1 352 #print axioms) + barridos de CubeDiff
-├── analitico/            capa analítica de Física riveriana (requiere Mathlib)
+├── analitico/            capa analítica de Fisica riveriana (requiere Mathlib)
 ├── figures/              mapa de la obra (TikZ + PDF + PNG, es/en)
 ├── docs/ESTADO.md        estado ítem por ítem: qué hay y qué falta
 ├── LICENSE.txt           licencia propietaria (Oscar Riveros, 2026)
 ├── lakefile.toml         paquete `riveros`, lib `Riveros` (roots = ["Riveros"])
 └── lean-toolchain        leanprover/lean4:v4.37.1
 ```
-
-Hay un workflow de CI en `.github/workflows/build.yml` que en cada push repite la
-verificación (`lake build` + auditoría de axiomas + barrido de `CubeDiff`) y falla si
-aparece `sorryAx`, un axioma fuera de los tres estándar o un par con fallos. Ejecutado el
-2026-12-29 en GitHub Actions: **verde** (`lean` en 1 m 38 s), con
-`declaraciones auditadas: 1352`, `lineas con axiomas distintos de los tres estandar: 0` y
-`Build completed successfully (85 jobs)`.
 
 ## De dónde nace
 
@@ -186,16 +167,9 @@ El marco usa cuatro etiquetas; en esta biblioteca aparecen las tres primeras:
 - **[METAFORMAL]** — las decisiones de formalización están documentadas en
   `docs/ESTADO.md` (§ *Notas metafórmales*).
 
-## Cómo citar
-
-```
-Riveros: formalización en Lean 4 de las Obras de Oscar Riveros (2026)
-https://github.com/maxtuno/Riveros
-```
-
 ## Licencia
 
-Propietaria, todos los derechos reservados. Texto completo en [`LICENSE.txt`](LICENSE.txt):
+Texto completo en [`LICENSE.txt`](LICENSE.txt):
 
 > Copyright (c) 2026 Oscar Riveros.
 > All rights reserved.
@@ -204,10 +178,186 @@ Propietaria, todos los derechos reservados. Texto completo en [`LICENSE.txt`](LI
 > Unauthorized use, distribution, or modification is prohibited
 > without explicit written permission from the copyright holder.
 
-El repositorio es privado por coherencia con esa licencia: el acceso no implica permiso de
-uso. Las obras de las que esta biblioteca nace
-([`maxtuno/riveros_obras_completas`](https://github.com/maxtuno/riveros_obras_completas))
-llevan el mismo texto de licencia (su `LICENSE.txt` es idéntico: `Copyright (c) 2026 Oscar
-Riveros`, todos los derechos reservados).
+Autor: Oscar Riveros.
 
-Repositorio privado. Autor: Oscar Riveros.
+---
+---
+
+<a id="en"></a>[Español](#es) · **English**
+
+## **Formalization of Oscar Riveros's collected works.**
+
+Formal mathematics library verified by the Lean 4 kernel.
+
+![Map of the work](figures/mapa-en.png)
+
+| metric | value |
+|---|---|
+| modules | 40 |
+| lines of Lean | 22 669 |
+| theorems and lemmas | 1 250 |
+| definitions | 373 |
+| declarations audited with `#print axioms` | 1 352 (the 1 250 theorems/lemmas + 102 definitions) |
+| axioms that appear | `propext`, `Classical.choice`, `Quot.sound` (the three standard Lean axioms) |
+| toolchain | `leanprover/lean4:v4.37.1` |
+| dependencies | none (`Init`); `analitico/` requires Mathlib |
+| license | proprietary, all rights reserved ([`LICENSE.txt`](LICENSE.txt)) |
+
+---
+
+## Usage
+
+```bash
+# 1) local copy (recommended if Lake has no configured credentials)
+git clone https://github.com/maxtuno/Riveros.git ../Riveros
+```
+
+```toml
+# 2) consumer's lakefile.toml, pointing at that copy
+[[require]]
+name = "riveros"
+path = "../Riveros"
+```
+
+If Lake has credentials, `git = "https://github.com/maxtuno/Riveros.git"` works instead of
+`path`.
+
+```lean
+import Riveros
+
+#check @Riveros.SAT.mask_testBit   -- (mask n p).testBit (pos a) = p a
+#check @Riveros.SAT.cov_trace      -- Cov(trace F) = U(F)
+#check @Riveros.Cx.verLang_inNP    -- SAT ∈ NP
+#check @Riveros.Cx.rowOK_iff       -- a valid tableau row is exactly encCfg
+#check @Riveros.Fisica.detG_simplecial
+#check @Riveros.Clonic.wval_inj
+```
+
+The consumer needs the same toolchain (`leanprover/lean4:v4.37.1`, pinned in
+`lean-toolchain`): `elan toolchain install leanprover/lean4:v4.37.1`.
+
+## Reproducible verification
+
+```bash
+lake build                                # 40 modules + root → 85 jobs, exit 0
+lake env lean verify/check_axioms.lean    # 1 352 #print axioms, exit 0
+lake env lean verify/verify_cubediff.lean # exhaustive CubeDiff sweep, exit 0
+```
+
+- `check_axioms.lean` prints one line per declaration. Success = exit 0 and **no** line
+  containing `sorryAx`; the only axioms that can appear are `propext`, `Classical.choice`
+  and `Quot.sound` (1 253 declarations depend on some of them; 99 on none).
+- `verify_cubediff.lean` checks with `#eval` the coverage and disjointness of `cubeDiff`
+  for **all** pairs of patterns with `n = 1..4` (9, 81, 729, 6 561 pairs) and the size bound
+  on the difference. Success = exit 0 and no pair with a non-zero failure count.
+- Hygiene (checked with comments stripped): 0 `sorry`, `admit`, `native_decide`, `unsafe`,
+  `partial`, `axiom`, `implemented_by`, `extern`, `set_option`, `#eval` in the 40 modules.
+- `lake build` emits 197 style warnings (deprecated `if_pos`/`if_neg` and unused `simp`
+  arguments, all in early modules): style debt, it touches neither statements nor axioms.
+- The analytic layer (`analitico/`) requires Mathlib and is compiled separately, with the
+  same toolchain.
+
+## What's in it
+
+| group | modules | contents |
+|---|---|---|
+| **SAT Equation** | `SATEquation`, `ClauseMask`, `Parity`, `CubeVolume`, `Cubes`, `MaskAlgebra` | `mask` (the SAT Equation integer), `mask_testBit` (uniqueness), `#SAT = 2ⁿ − popcnt S(F)`, closed form of the clause mask, Thue–Morse, DSOP lower bound for parity |
+| **Subcubes and DSOP** | `CubeDiff`, `AddCube`, `CubeInter`, `Witness`, `Dsop`, `Contain`, `Query`, `Dfcnf` | `cubeDiff`/`addCube` (Thm 4.1), greedy witness and its cost (Prop. 4.2), COVERTRACE is an exact DSOP (Thm 7.3), DSOP ⇔ DF-CNF duality (Thm 4.3), DSOP verifier |
+| **Fourier and HESS** | `Walsh`, `Hess`, `FourierSparsity`, `Affine`, `AffineGen` | Walsh–Hadamard transform and Parseval over `Int`, Fourier identity of a clause, exact spectrum of a cube (`2^{k(p)}`), Thm 3.4 for arbitrary linear systems |
+| **Complexity** | `Complexity`, `Encoding`, `SatVerifier`, `ComplexityClosure`, `ComplexityInter` | unit-cost stack machine (`St`, `Op`, `Prog`, `run`, `cost`), classes P/NP/coNP and reductions, `CNF ↔ Word`, **`SAT ∈ NP`** (`verLang_inNP`), closure of P under ∩, ∪ and complement under the `noSwap` discipline |
+| **Cook–Levin** (in progress) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch`, `Branch`, `BranchMux`, `BranchTape` | stages 1–4b-4: explicit control and local step (`flat_exec`), configuration as a bit vector, `rowOK_iff`, circuits and Tseitin (`tseitin_sat_iff`), unary mux (`muxGates_val`), dispatch (`dispatch_row`) and **28 of the `doOp` branches** with their correctness theorem (`asgGates_spec`, `branch_generic`, `branch_at`, `branch_zones`, `readGates_val`) |
+| **Riverian Physics** | `FisicaSelector`, `FisicaFases`, `FisicaCierre` | interface jump and `σ = ±1`, simplex and simplicial metric (`detG_simplecial`, positive quadratic form), Landau potential and thermal bifurcation, critical mass law, cosmological dissipation (Thm 5.7), finite bank, closure residue, grey volume and the **1D index** (`indice_no_nulo_iff_cambio`) |
+| **Clonic Computing** | `Clonic` | exact integer masses, binary selector (`selector_count`), Darwinian round and its iterate (`massW_darwinIter_G`), siblings and exact contraction, LOGOS with arbitrary quantifier alternation (`runQ_all`), negabinary (`wval`, `wval_inj`, `wval_eq_pn`) |
+
+Each module cites in its header the exact source (document, theorem) and the plan item
+(`P1.8`, `P4.3`, `P14.4`, …). Item-by-item status: [`docs/ESTADO.md`](docs/ESTADO.md).
+
+### Minimal glossary
+
+- **SAT Equation**: the mask `S(F)` as an integer whose bit `pos(a)` says whether `a` falsifies `F`.
+- **DSOP**: disjoint union of subcubes (Disjoint Sum Of Products); `χ⊔` is its minimum size.
+- **COVERTRACE**: the compiler that turns a CNF into the exact DSOP of its forbidden region.
+- **HESS**: the linearization of a CNF as a MAX-LIN2 problem with exact threshold `B`.
+- **Cook–Levin**: `SAT` is NP-complete.
+- **GET / epistemic geometries**: the geometry of the label space (mean width, curvature); it is the part blocked by Mathlib.
+
+## What's still missing / in progress
+
+Details are in [`docs/ESTADO.md`](docs/ESTADO.md).
+
+1. **Cook–Levin (`SAT` is NP-complete)** — the only large piece half done. Closed:
+   stages 1–4b-4, that is, the machine's local step, the configuration as bits, the row-form
+   CNF, circuits and Tseitin, the unary mux, dispatch and 28 `doOp` branches.
+   Missing: the **control branches** (`br`, `enter`, `enterB`, `loopStep`), the **CNF
+   constructor** with a polynomial bound, the **global correctness** (with `WF` preserved)
+   and the **assembly** `NPHard satLang` / `InNPComplete satLang`. The hardness
+   classifications fall with it (`R ⊆ U(F)` is coNP-complete).
+2. **Prime elevation** (`P5.1`–`P5.8`): `N⁺_F`, `N⁻_F`, violation profile,
+   `ω(N⁻_F) = log₂ τ(N⁻_F)`, `log₂` laws. Requires building prime arithmetic in the core.
+3. **Symmetry, rank and compression** (`P10.1`–`P10.5`: signed Burnside, tensor
+   blocks, `HAMPATH`), **spectral bounds** (`P8.2`–`P8.4`), **ZDD** (`P4.1(b)`) and
+   **composition by regions** (`P4.4`).
+4. **Epistemic geometries** (`GET` and `F12`): blocked by Mathlib — convex geometry,
+   measure and integrals, `π`, probability, ODEs.
+5. **Remaining manuscripts** (`F13`): *Finite knowledge is SAT*, *Certified
+   normalization* (conditional `P = NP`), Zhang's Lemma 6.1 and ECDLP.
+6. **Analytic layer of Riverian Physics**: Lemma 3.5 (BPS), Lemma 4.2 (zero modes), soliton
+   and index formula are in `analitico/` (with Mathlib); still outside: the Fredholm
+   operator on `H¹(ℝ) → L²(ℝ)`, the non-normalizability of `ψ₋`, Appendix D, `D_KL` and
+   Thm 5.15.
+
+## Layout
+
+```
+.
+├── Riveros.lean          root: imports the 40 modules
+├── Riveros/              40 modules (22 669 lines, 1 250 theorems, 373 definitions)
+├── verify/               check_axioms.lean (1 352 #print axioms) + CubeDiff sweeps
+├── analitico/            analytic layer of Riverian Physics (requires Mathlib)
+├── figures/              map of the work (TikZ + PDF + PNG, es/en)
+├── docs/ESTADO.md        item-by-item status: what's in, what's missing
+├── LICENSE.txt           proprietary license (Oscar Riveros, 2026)
+├── lakefile.toml         package `riveros`, lib `Riveros` (roots = ["Riveros"])
+└── lean-toolchain        leanprover/lean4:v4.37.1
+```
+
+## Where it comes from
+
+This library is the *formalization*; the original corpus —manuscripts, PDFs, LaTeX
+sources, figures and the empirical verification code— lives at:
+
+**<https://github.com/maxtuno/riveros_obras_completas>**
+
+The cover figure is the map of that corpus: one central object `U(F)` (the forbidden
+region), five representation languages, two liftings, one bridge and two branches (Riverian
+Physics and Clonic Computing). Every theorem here is the formal version of a result there;
+the formalization plan translates each result into an item `Pk.j` with its exact source
+([`docs/ESTADO.md`](docs/ESTADO.md)).
+
+## Status
+
+The framework uses four labels; this library uses the first three:
+
+- **[DEMOSTRADO]** (proved) — every theorem in `Riveros/`: complete proof verified by the
+  Lean 4 kernel (`#print axioms` only shows `propext`, `Classical.choice`, `Quot.sound`).
+- **[MODELO]** (model) — the classes `P`, `NP`, `coNP` and the reductions are stated over
+  the machine model of `Riveros/Complexity.lean`; the statements of *Riverian Physics* and
+  *Clonic Computing* are translations into discrete language (`ℚ`, `List`, `Nat`) of those
+  of the treatise, not the analytic statements.
+- **[PENDIENTE]** (pending) — what is missing is listed above and in `docs/ESTADO.md`;
+  nothing is claimed proved without being so.
+- **[METAFORMAL]** (metaformal) — the formalization decisions are documented in
+  `docs/ESTADO.md` (§ *Notas metafórmales*).
+
+## License
+
+Full text in [`LICENSE.txt`](LICENSE.txt):
+
+> Copyright (c) 2026 Oscar Riveros.
+> All rights reserved.
+>
+> This source code and associated materials are proprietary.
+> Unauthorized use, distribution, or modification is prohibited
+> without explicit written permission from the copyright holder.
+
+Author: Oscar Riveros.
