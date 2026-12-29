@@ -19,6 +19,7 @@ axiomas añadidos, sin dependencias (sólo el núcleo `Init`; **no** requiere Ma
 | axiomas que aparecen | `propext`, `Classical.choice`, `Quot.sound` (los tres estándar de Lean) |
 | toolchain | `leanprover/lean4:v4.37.1` |
 | dependencias | ninguna (`Init`) |
+| licencia | propietaria, todos los derechos reservados ([`LICENSE.txt`](LICENSE.txt)) |
 
 Cifras medidas el 2026-12-29: `lake build` exit 0 (85 jobs, 25 s desde cero),
 `verify/check_axioms.lean` exit 0 con 0 `sorryAx`.
@@ -32,8 +33,10 @@ Cifras medidas el 2026-12-29: `lake build` exit 0 (85 jobs, 25 s desde cero),
 
 ## Uso
 
-El repositorio es **privado**: el acceso exige credenciales (SSH o un token de acceso
-personal). Dos formas de usarlo desde otro proyecto Lean:
+El repositorio es **privado** y el código es **propietario** (ver [Licencia](#licencia)):
+el acceso exige credenciales (SSH o un token de acceso personal) y el uso, la distribución
+o la modificación exigen permiso escrito del titular. Para quien tiene ese permiso, dos
+formas de usarlo desde otro proyecto Lean:
 
 ```bash
 # 1) copia local (recomendado si no hay credenciales configuradas en Lake)
@@ -143,6 +146,7 @@ Nada de esto se reclama como probado; el detalle está en [`docs/ESTADO.md`](doc
 ├── analitico/            capa analítica de Física riveriana (requiere Mathlib)
 ├── figures/              mapa de la obra (TikZ + PDF + PNG, es/en)
 ├── docs/ESTADO.md        estado ítem por ítem: qué hay y qué falta
+├── LICENSE.txt           licencia propietaria (Oscar Riveros, 2026)
 ├── lakefile.toml         paquete `riveros`, lib `Riveros` (roots = ["Riveros"])
 └── lean-toolchain        leanprover/lean4:v4.37.1
 ```
@@ -185,5 +189,22 @@ El marco usa cuatro etiquetas; en esta biblioteca aparecen las tres primeras:
 Riveros: formalización en Lean 4 de las Obras de Oscar Riveros (2026)
 https://github.com/maxtuno/Riveros
 ```
+
+## Licencia
+
+Propietaria, todos los derechos reservados. Texto completo en [`LICENSE.txt`](LICENSE.txt):
+
+> Copyright (c) 2026 Oscar Riveros.
+> All rights reserved.
+>
+> This source code and associated materials are proprietary.
+> Unauthorized use, distribution, or modification is prohibited
+> without explicit written permission from the copyright holder.
+
+El repositorio es privado por coherencia con esa licencia: el acceso no implica permiso de
+uso. Las obras de las que esta biblioteca nace
+([`maxtuno/riveros_obras_completas`](https://github.com/maxtuno/riveros_obras_completas))
+llevan el mismo texto de licencia (su `LICENSE.txt` es idéntico: `Copyright (c) 2026 Oscar
+Riveros`, todos los derechos reservados).
 
 Repositorio privado. Autor: Oscar Riveros.
