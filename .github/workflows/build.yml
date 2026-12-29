@@ -25,7 +25,14 @@ jobs:
           if grep -q sorryAx axioms.txt; then
             echo "sorryAx detectado en check_axioms.lean"; exit 1
           fi
-          grep -c '#print' verify/check_axioms.lean || true
+          echo -n "declaraciones auditadas: "
+          grep -c '^#print axioms' verify/check_axioms.lean
+          echo -n "lineas con axiomas distintos de los tres estandar: "
+          grep 'depends on axioms' axioms.txt | grep -v -E 'propext|Classical.choice|Quot.sound' | wc -l
 
       - name: Barrido de CubeDiff (0 fallos)
-        run: lake env lean verify/verify_cubediff.lean
+        run: |
+          lake env lean verify/verify_cubediff.lean > cubediff.txt
+          if grep -E '\([0-9]+, [1-9]' cubediff.txt; then
+            echo "fallos en el barrido de CubeDiff"; exit 1
+          fi
