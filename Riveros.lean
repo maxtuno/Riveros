@@ -8,6 +8,7 @@ import Riveros.BranchControl3
 import Riveros.Wf
 import Riveros.ClauseShift
 import Riveros.StepCnf
+import Riveros.StepAssemble
 import Riveros.BranchMux
 import Riveros.BranchTape
 import Riveros.Builder

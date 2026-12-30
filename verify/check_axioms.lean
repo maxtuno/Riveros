@@ -42,6 +42,7 @@ import Riveros.BranchControl3
 import Riveros.Wf
 import Riveros.ClauseShift
 import Riveros.StepCnf
+import Riveros.StepAssemble
 
 /-!
 # AuditorÃ­a de axiomas
@@ -1657,3 +1658,21 @@ estÃ¡ ordenado por mÃ³dulo, de la etapa 1 (ecuaciÃ³n SAT) a la etapa 4b-3 
 #print axioms Riveros.Cx.accept_row_pc
 #print axioms Riveros.Cx.tableauCnf
 #print axioms Riveros.Cx.tableau_rows
+#print axioms Riveros.Cx.take_succ_getElem
+#print axioms Riveros.Cx.flatten_take_succ
+#print axioms Riveros.Cx.flatten_take_le_self
+#print axioms Riveros.Cx.flatten_take_mono
+#print axioms Riveros.Cx.length_le_flatten_take
+#print axioms Riveros.Cx.chain_blocks_prefix
+#print axioms Riveros.Cx.chain_blocks
+#print axioms Riveros.Cx.flatMap_range_succ
+#print axioms Riveros.Cx.dispLayer
+#print axioms Riveros.Cx.dispLayers
+#print axioms Riveros.Cx.dispLayers_succ
+#print axioms Riveros.Cx.dispLayers_length
+#print axioms Riveros.Cx.dispOut
+#print axioms Riveros.Cx.dispLayers_spec
+#print axioms Riveros.Cx.gatherBlock
+#print axioms Riveros.Cx.gatherBlock_length
+#print axioms Riveros.Cx.gatherBlock_spec
+#print axioms Riveros.Cx.step_gates_of_branches
