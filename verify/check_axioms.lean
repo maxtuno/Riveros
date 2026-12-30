@@ -44,6 +44,7 @@ import Riveros.ClauseShift
 import Riveros.StepCnf
 import Riveros.StepAssemble
 import Riveros.StepBranch
+import Riveros.StepGrid
 
 /-!
 # AuditorÃ­a de axiomas
@@ -1714,3 +1715,20 @@ estÃ¡ ordenado por mÃ³dulo, de la etapa 1 (ecuaciÃ³n SAT) a la etapa 4b-3 
 #print axioms Riveros.Cx.branchOver_le
 #print axioms Riveros.Cx.areaOff_le
 #print axioms Riveros.Cx.stepCircuit_length_le
+#print axioms Riveros.Cx.rowAtP
+#print axioms Riveros.Cx.rowAtP_length
+#print axioms Riveros.Cx.rowsCnfP
+#print axioms Riveros.Cx.cnfSat_rowsCnfP
+#print axioms Riveros.Cx.acceptClausesP
+#print axioms Riveros.Cx.accept_row_pcP
+#print axioms Riveros.Cx.rowOK_of_wordClausesP
+#print axioms Riveros.Cx.rows_glueP
+#print axioms Riveros.Cx.tableauCnfP
+#print axioms Riveros.Cx.tableauCnfP_parts
+#print axioms Riveros.Cx.tableau_rowsP
+#print axioms Riveros.Cx.stepCircuit_gates_eq
+#print axioms Riveros.Cx.row_step_bits
+#print axioms Riveros.Cx.row_step
+#print axioms Riveros.Cx.citer_succ
+#print axioms Riveros.Cx.tableauP_trace
+#print axioms Riveros.Cx.tableauP_accepts
