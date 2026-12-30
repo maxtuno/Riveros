@@ -1534,3 +1534,10 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 #print axioms Riveros.Cx.asgEnterK_refs
 #print axioms Riveros.Cx.branch_enter
 #print axioms Riveros.Cx.exCfg_cs
+#print axioms Riveros.Cx.boundOff
+#print axioms Riveros.Cx.bound_val_unary
+#print axioms Riveros.Cx.stackZone
+#print axioms Riveros.Cx.pushFn
+#print axioms Riveros.Cx.pushFn_refs
+#print axioms Riveros.Cx.muxBlock
+#print axioms Riveros.Cx.muxBlock_length

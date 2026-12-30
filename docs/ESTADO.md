@@ -9,20 +9,20 @@ Leyenda: `LISTO` (compila sin `sorry`, sin axiomas añadidos) · `EN CURSO` ·
 Cifras verificadas el 2026-12-30 (medidas sobre esta misma copia, ya unificada: **todo**
 el paquete vive en `Riveros/` y depende de Mathlib `v4.37.1`):
 
-- **44 módulos**, **24 287 líneas**, **1 328 teoremas y lemas**, **401 definiciones**,
+- **45 módulos**, **24 411 líneas**, **1 332 teoremas y lemas**, **405 definiciones**,
   78 `example`.
-- `lake build` → exit 0, **5 927 jobs** (los 42 módulos; Mathlib entra por oleans de
+- `lake build` → exit 0, **5 929 jobs** (los 42 módulos; Mathlib entra por oleans de
   caché), con los avisos de estilo de siempre (deprecaciones `if_pos`/`if_neg` y
   argumentos `simp` sin usar en módulos tempranos) más el aviso de Mathlib sobre el
   sistema de módulos; ninguno toca enunciados ni axiomas.
-- `verify/check_axioms.lean` → exit 0, **1 397** `#print axioms` (= los 1 328 teoremas y
+- `verify/check_axioms.lean` → exit 0, **1 404** `#print axioms` (= los 1 328 teoremas y
   lemas + 69 definiciones/estructuras; 44 de ellos de `BranchControl`/`BranchControl2`);
   **0 `sorryAx`**, sólo `propext`, `Classical.choice`, `Quot.sound`.
 - `verify/check_axioms_analitico.lean` (34) y `verify/check_axioms_indice.lean` (28)
   → exit 0, **0 `sorryAx`**, sólo los tres axiomas estándar. Total auditado del
-  paquete: **1 459** `#print axioms`.
+  paquete: **1 466** `#print axioms`.
 - Higiene (código sin comentarios): 0 `sorry` / `admit` / `native_decide` / `unsafe` /
-  `partial` / `axiom` / `implemented_by` / `@[extern` / `set_option` / `#eval` en los 44
+  `partial` / `axiom` / `implemented_by` / `@[extern` / `set_option` / `#eval` en los 45
   módulos.
 - `verify/verify_cubediff.lean` → exit 0; cobertura y disjunción de `cubeDiff` para todos
   los pares de patrones con `n = 1..4` (9, 81, 729, 6561 pares), 0 fallos.
@@ -159,8 +159,8 @@ Locality / Soft Causal Cones, TCOC, Autorreferencia Segura. Varias exigen Mathli
 | 4b-1 | `Trans` | despacho por contador (`isPc_iff_pc`, `jmp_row`) | **LISTO** |
 | 4b-2 | `Mux` | mux unario (**`muxGates_val`**, `orChain_val`, `selGates_val`) | **LISTO** |
 | 4b-3 | `Dispatch` | ensamblado por instrucción (**`dispatch_row`**, `isPc_onehot`) | **LISTO** |
-| 4b-4 | `Branch`, `BranchMux`, `BranchTape`, `BranchControl`, `BranchControl2` | trancha 1: 12 ramas de registro (`asgGates_spec`, `branch_generic`); trancha 2: 7 ramas con lectura a posición variable (`readGates_val`, `branch_at`); trancha 3: 9 ramas que escriben en las cintas (`asgZones`, `branch_zones`, `wf_push_desborda`); trancha 4 (parte 1): **la rama `br`** con sus cinco condensados (`asgGateList_spec`, `pcSelGate_eval`, `branch_br_core`/`pos`/`neg`, `branch_br_outIs`…`readLt`); trancha 4 (parte 2): **`enter`** (`csPushZone_val`, `branch_jump`, `branch_enter0`, `branch_enter`) | **EN CURSO**: falta `enterB`, `loopStep` |
-| 4b-4 (trancha 4) | `BranchControl`, `BranchControl2` | ramas de control: `br c e` (5 condensados; falta `readEnd`), `enter 0`, `enter k`, `enterB`, `loopStep` | **EN CURSO** |
+| 4b-4 | `Branch`, `BranchMux`, `BranchTape`, `BranchControl`, `BranchControl2` | trancha 1: 12 ramas de registro (`asgGates_spec`, `branch_generic`); trancha 2: 7 ramas con lectura a posición variable (`readGates_val`, `branch_at`); trancha 3: 9 ramas que escriben en las cintas (`asgZones`, `branch_zones`, `wf_push_desborda`); trancha 4 (parte 1): **la rama `br`** con sus cinco condensados (`asgGateList_spec`, `pcSelGate_eval`, `branch_br_core`/`pos`/`neg`, `branch_br_outIs`…`readLt`); trancha 4 (parte 2): **`enter`** (`csPushZone_val`, `branch_jump`, `branch_enter0`, `branch_enter`); trancha 4 (parte 3, en curso): **`bound_val_unary`** (`Bound.val` = campo unario de la fila), `pushFn`, `muxBlock` | **EN CURSO**: falta el valor del mux y `branch_enterB`, más `loopStep` |
+| 4b-4 (trancha 4) | `BranchControl`, `BranchControl2`, `BranchControl3` | ramas de control: `br c e` (5 condensados; falta `readEnd`), `enter 0`, `enter k`, **`enterB` (en curso: `bound_val_unary`, `muxBlock`; falta `muxBlock_val`/`branch_enterB`)**, `loopStep` | **EN CURSO** |
 | 4b-5 | — | constructor de CNF con cota `IsPolyComputable` | PENDIENTE |
 | 4b-6 | — | corrección global (la CNF es satisfacible ⇔ hay testigo que acepta), con `WF` preservada por `stepCfg` | PENDIENTE |
 | 4b-7 | — | ensamblaje: `NPHard satLang`, `InNPComplete satLang` | PENDIENTE |
