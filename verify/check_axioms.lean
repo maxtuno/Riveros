@@ -38,15 +38,16 @@ import Riveros.Builder
 import Riveros.Trans
 import Riveros.Mux
 import Riveros.Dispatch
+import Riveros.BranchControl3
 
 /-!
-# Auditoría de axiomas
+# AuditorÃ­a de axiomas
 
 `lake env lean verify\check_axioms.lean` (desde `riveros-lean/`).
 
 Imprime `#print axioms` de 871 declaraciones del proyecto. Todas usan a lo sumo
 `propext`, `Classical.choice` y `Quot.sound`; **ninguna** usa `sorryAx`. El listado
-está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despacho).
+estÃ¡ ordenado por mÃ³dulo, de la etapa 1 (ecuaciÃ³n SAT) a la etapa 4b-3 (despacho).
 -/
 
 #print axioms Riveros.SAT.pos_lt
@@ -194,7 +195,7 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 #print axioms Riveros.SAT.cov_sliceFam
 #print axioms Riveros.SAT.nodup_filterMap_some
 #print axioms Riveros.SAT.isDsop_slice
--- Ronda 8: CubeInter (contribución por término), Query (P4.6), Dfcnf (P4.2 / Teo 4.3 / Cor 4.4)
+-- Ronda 8: CubeInter (contribuciÃ³n por tÃ©rmino), Query (P4.6), Dfcnf (P4.2 / Teo 4.3 / Cor 4.4)
 #print axioms Riveros.SAT.interPat
 #print axioms Riveros.SAT.freeCount_eq_inter_add_diffCount
 #print axioms Riveros.SAT.inCube_interPat
@@ -227,7 +228,7 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 #print axioms Riveros.SAT.chiDsop_clause_one
 #print axioms Riveros.SAT.clause_satCount
 
--- Ronda 9: Walsh (P8.1) — transformada de Walsh-Hadamard sobre Int
+-- Ronda 9: Walsh (P8.1) â€” transformada de Walsh-Hadamard sobre Int
 #print axioms Riveros.SAT.dot
 #print axioms Riveros.SAT.dot_zero_left
 #print axioms Riveros.SAT.dot_xor_left
@@ -276,7 +277,7 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 #print axioms Riveros.SAT.sumAll_flipAt
 #print axioms Riveros.SAT.cubeInd
 #print axioms Riveros.SAT.walsh_cubeInd_vanishes
--- Ronda 10: Hess (P9.1 y parte de P9.2) — identidad de Fourier de una clausula
+-- Ronda 10: Hess (P9.1 y parte de P9.2) â€” identidad de Fourier de una clausula
 #print axioms Riveros.SAT.litCount
 #print axioms Riveros.SAT.litTrue
 #print axioms Riveros.SAT.subSupport
@@ -1312,7 +1313,7 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 -- ============================================================
 
 -- ============================================================
--- Ronda 39: P14.4 etapa 4b-4 (trancha 1) — Riveros/Branch.lean
+-- Ronda 39: P14.4 etapa 4b-4 (trancha 1) â€” Riveros/Branch.lean
 -- ============================================================
 #print axioms Riveros.Cx.BVal.eval_gate
 #print axioms Riveros.Cx.BVal.refs_le
@@ -1359,7 +1360,7 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 #print axioms Riveros.Cx.branch_resetW
 
 -- ============================================================
--- Ronda 40: P14.4 etapa 4b-4 (trancha 2) — Riveros/BranchMux.lean
+-- Ronda 40: P14.4 etapa 4b-4 (trancha 2) â€” Riveros/BranchMux.lean
 -- ============================================================
 #print axioms Riveros.Cx.BVal.evalF_gate
 #print axioms Riveros.Cx.BVal.eval_eq_evalF
@@ -1401,7 +1402,7 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 #print axioms Riveros.Cx.branch_auxHeadToOut
 
 -- ============================================================
--- Ronda 41: P14.4 etapa 4b-4 (trancha 3) — Riveros/BranchTape.lean (83 teoremas)
+-- Ronda 41: P14.4 etapa 4b-4 (trancha 3) â€” Riveros/BranchTape.lean (83 teoremas)
 -- Auditoria completada: teoremas que faltaban (83 nombres).
 -- Anadidos en la ronda 41 (trancha 3 de Cook-Levin 4b-4).
 -- ============================================================
@@ -1541,3 +1542,14 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 #print axioms Riveros.Cx.pushFn_refs
 #print axioms Riveros.Cx.muxBlock
 #print axioms Riveros.Cx.muxBlock_length
+#print axioms Riveros.Cx.muxBlock_val
+#print axioms Riveros.Cx.boundOff_le
+#print axioms Riveros.Cx.bound_pref
+#print axioms Riveros.Cx.bound_bit0
+#print axioms Riveros.Cx.pushFn_val
+#print axioms Riveros.Cx.muxRes
+#print axioms Riveros.Cx.enterBFinal
+#print axioms Riveros.Cx.enterBBlock
+#print axioms Riveros.Cx.enterBBlock_length
+#print axioms Riveros.Cx.enterB_cond
+#print axioms Riveros.Cx.branch_enterB
