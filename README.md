@@ -10,11 +10,11 @@ Biblioteca de matemática formal verificada por el núcleo de Lean 4.
 
 | métrica | valor |
 |---|---|
-| módulos | 43 |
-| líneas de Lean | 23 846 |
-| teoremas y lemas | 1 310 |
-| definiciones | 396 |
-| declaraciones auditadas con `#print axioms` | 1 435 (los 1 310 teoremas/lemas + 125 definiciones) |
+| módulos | 44 |
+| líneas de Lean | 24 287 |
+| teoremas y lemas | 1 328 |
+| definiciones | 401 |
+| declaraciones auditadas con `#print axioms` | 1 459 (los 1 328 teoremas/lemas + 131 definiciones) |
 | axiomas que aparecen | `propext`, `Classical.choice`, `Quot.sound` (los tres estándar de Lean) |
 | toolchain | `leanprover/lean4:v4.37.1` |
 | versión | `v0.1.0` |
@@ -59,8 +59,8 @@ El consumidor necesita la misma toolchain (`leanprover/lean4:v4.37.1`, fijada en
 La primera vez, con red: `lake exe cache get` (oleans de Mathlib) y `lake build`.
 
 ```bash
-lake build                                        # 43 módulos + raíz → 5 925 jobs, exit 0
-lake env lean verify/check_axioms.lean            # 1 373 #print axioms, exit 0
+lake build                                        # 44 módulos + raíz → 5 927 jobs, exit 0
+lake env lean verify/check_axioms.lean            # 1 397 #print axioms, exit 0
 lake env lean verify/check_axioms_analitico.lean  # 34 #print axioms, exit 0
 lake env lean verify/check_axioms_indice.lean     # 28 #print axioms, exit 0
 lake env lean verify/verify_cubediff.lean         # barrido exhaustivo de CubeDiff, exit 0
@@ -91,7 +91,7 @@ lake env lean verify/verify_cubediff.lean         # barrido exhaustivo de CubeDi
 | **Subcubos y DSOP** | `CubeDiff`, `AddCube`, `CubeInter`, `Witness`, `Dsop`, `Contain`, `Query`, `Dfcnf` | `cubeDiff`/`addCube` (Teo. 4.1), testigo voraz y su coste (Prop. 4.2), COVERTRACE es una DSOP exacta (Teo. 7.3), dualidad DSOP ⇔ DF-CNF (Teo. 4.3), verificador de DSOP |
 | **Fourier y HESS** | `Walsh`, `Hess`, `FourierSparsity`, `Affine`, `AffineGen` | transformada de Walsh–Hadamard y Parseval sobre `Int`, identidad de Fourier de una cláusula, espectro exacto de un cubo (`2^{k(p)}`), Teo. 3.4 para sistemas lineales arbitrarios |
 | **Complejidad** | `Complexity`, `Encoding`, `SatVerifier`, `ComplexityClosure`, `ComplexityInter` | máquina de pila de coste unitario (`St`, `Op`, `Prog`, `run`, `cost`), clases P/NP/coNP y reducciones, `CNF ↔ Word`, **`SAT ∈ NP`** (`verLang_inNP`), cierre de P por ∩, ∪ y complemento bajo la disciplina `noSwap` |
-| **Cook–Levin** (en curso) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch`, `Branch`, `BranchMux`, `BranchTape`, `BranchControl` | etapas 1–4b-4: control explícito y paso local (`flat_exec`), configuración como vector de bits, `rowOK_iff`, circuitos y Tseitin (`tseitin_sat_iff`), mux unario (`muxGates_val`), despacho (`dispatch_row`) y **28 de las ramas `doOp`** con su teorema de corrección (`asgGates_spec`, `branch_generic`, `branch_at`, `branch_zones`, `readGates_val`) |
+| **Cook–Levin** (en curso) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch`, `Branch`, `BranchMux`, `BranchTape`, `BranchControl`, `BranchControl2` | etapas 1–4b-4: control explícito y paso local (`flat_exec`), configuración como vector de bits, `rowOK_iff`, circuitos y Tseitin (`tseitin_sat_iff`), mux unario (`muxGates_val`), despacho (`dispatch_row`) y **28 de las ramas `doOp`** con su teorema de corrección (`asgGates_spec`, `branch_generic`, `branch_at`, `branch_zones`, `readGates_val`) |
 | **Física riveriana** | `FisicaSelector`, `FisicaFases`, `FisicaCierre`, `FisicaAnalitica`, `IndiceFredholm` | salto interfacial y `σ = ±1`, simplex y métrica simplecial (`detG_simplecial`, forma cuadrática positiva), potencial de Landau y bifurcación térmica, ley crítica de masa, disipación cosmológica (Teo. 5.7), banco finito, residuo de cierre, volumen gris e **índice 1D** (`indice_no_nulo_iff_cambio`); y en `ℝ` (Mathlib): Lema 3.5 (BPS, `bps_factorizacion`), modos cero (`psiPlus_zero`), solitón (`psiSoliton_zero`, `bogomolny_tanh`), softmax, Lema C.1 y Teorema C.2 (`kerQ_unico`, `indice_formula_C2`, `cuadradoIntegrable_psiSoliton`, `teorema_C2_soliton`) |
 | **Computación clónica** | `Clonic` | masas enteras exactas, selector binario (`selector_count`), ronda darwiniana e iterada (`massW_darwinIter_G`), hermanos y contracción exacta, LOGOS con alternancia arbitraria de cuantificadores (`runQ_all`), negabinario (`wval`, `wval_inj`, `wval_eq_pn`) |
 
@@ -113,7 +113,7 @@ El detalle está en [`docs/ESTADO.md`](docs/ESTADO.md).
 
 1. **Cook–Levin (`SAT` es NP-completo)** — la única pieza grande a medias. Cerrado:
    etapas 1–4b-4, es decir, el paso local de la máquina, la configuración como bits, la CNF
-   de forma de fila, circuitos y Tseitin, el mux unario, el despacho, 28 ramas `doOp` y la rama `br` con sus cinco condensados de un bit.
+   de forma de fila, circuitos y Tseitin, el mux unario, el despacho, 28 ramas `doOp`, la rama `br` con sus cinco condensados de un bit y `enter` (salto y apilado).
    Faltan: las **ramas de control** (`br`, `enter`, `enterB`, `loopStep`), el **constructor
    de CNF** con cota polinómica, la **corrección global** (con `WF` preservada) y el
    **ensamblaje** `NPHard satLang` / `InNPComplete satLang`. Con ella caen también las
@@ -137,9 +137,9 @@ El detalle está en [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ```
 .
-├── Riveros.lean          raíz: importa los 43 módulos
-├── Riveros/              43 módulos (23 846 líneas, 1 310 teoremas, 396 definiciones)
-├── verify/               3 auditorías de axiomas (1 435 #print axioms) + barridos de CubeDiff
+├── Riveros.lean          raíz: importa los 44 módulos
+├── Riveros/              44 módulos (24 287 líneas, 1 328 teoremas, 401 definiciones)
+├── verify/               3 auditorías de axiomas (1 459 #print axioms) + barridos de CubeDiff
 ├── figures/              mapa de la obra (TikZ + PDF + PNG, es/en)
 ├── docs/ESTADO.md        estado ítem por ítem: qué hay y qué falta
 ├── LICENSE.txt           licencia propietaria (Oscar Riveros, 2026)
@@ -201,11 +201,11 @@ Formal mathematics library verified by the Lean 4 kernel.
 
 | metric | value |
 |---|---|
-| modules | 43 |
-| lines of Lean | 23 846 |
-| theorems and lemmas | 1 310 |
-| definitions | 396 |
-| declarations audited with `#print axioms` | 1 435 (the 1 310 theorems/lemmas + 125 definitions) |
+| modules | 44 |
+| lines of Lean | 24 287 |
+| theorems and lemmas | 1 328 |
+| definitions | 401 |
+| declarations audited with `#print axioms` | 1 459 (the 1 328 theorems/lemmas + 131 definitions) |
 | axioms that appear | `propext`, `Classical.choice`, `Quot.sound` (the three standard Lean axioms) |
 | toolchain | `leanprover/lean4:v4.37.1` |
 | version | `v0.1.0` |
@@ -250,8 +250,8 @@ The consumer needs the same toolchain (`leanprover/lean4:v4.37.1`, pinned in
 First time, with network: `lake exe cache get` (Mathlib oleans) and `lake build`.
 
 ```bash
-lake build                                        # 43 modules + root → 5 925 jobs, exit 0
-lake env lean verify/check_axioms.lean            # 1 373 #print axioms, exit 0
+lake build                                        # 44 modules + root → 5 927 jobs, exit 0
+lake env lean verify/check_axioms.lean            # 1 397 #print axioms, exit 0
 lake env lean verify/check_axioms_analitico.lean  # 34 #print axioms, exit 0
 lake env lean verify/check_axioms_indice.lean     # 28 #print axioms, exit 0
 lake env lean verify/verify_cubediff.lean         # exhaustive CubeDiff sweep, exit 0
@@ -281,7 +281,7 @@ lake env lean verify/verify_cubediff.lean         # exhaustive CubeDiff sweep, e
 | **Subcubes and DSOP** | `CubeDiff`, `AddCube`, `CubeInter`, `Witness`, `Dsop`, `Contain`, `Query`, `Dfcnf` | `cubeDiff`/`addCube` (Thm 4.1), greedy witness and its cost (Prop. 4.2), COVERTRACE is an exact DSOP (Thm 7.3), DSOP ⇔ DF-CNF duality (Thm 4.3), DSOP verifier |
 | **Fourier and HESS** | `Walsh`, `Hess`, `FourierSparsity`, `Affine`, `AffineGen` | Walsh–Hadamard transform and Parseval over `Int`, Fourier identity of a clause, exact spectrum of a cube (`2^{k(p)}`), Thm 3.4 for arbitrary linear systems |
 | **Complexity** | `Complexity`, `Encoding`, `SatVerifier`, `ComplexityClosure`, `ComplexityInter` | unit-cost stack machine (`St`, `Op`, `Prog`, `run`, `cost`), classes P/NP/coNP and reductions, `CNF ↔ Word`, **`SAT ∈ NP`** (`verLang_inNP`), closure of P under ∩, ∪ and complement under the `noSwap` discipline |
-| **Cook–Levin** (in progress) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch`, `Branch`, `BranchMux`, `BranchTape`, `BranchControl` | stages 1–4b-4: explicit control and local step (`flat_exec`), configuration as a bit vector, `rowOK_iff`, circuits and Tseitin (`tseitin_sat_iff`), unary mux (`muxGates_val`), dispatch (`dispatch_row`) and **28 of the `doOp` branches** with their correctness theorem (`asgGates_spec`, `branch_generic`, `branch_at`, `branch_zones`, `readGates_val`) |
+| **Cook–Levin** (in progress) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch`, `Branch`, `BranchMux`, `BranchTape`, `BranchControl`, `BranchControl2` | stages 1–4b-4: explicit control and local step (`flat_exec`), configuration as a bit vector, `rowOK_iff`, circuits and Tseitin (`tseitin_sat_iff`), unary mux (`muxGates_val`), dispatch (`dispatch_row`) and **28 of the `doOp` branches** with their correctness theorem (`asgGates_spec`, `branch_generic`, `branch_at`, `branch_zones`, `readGates_val`) |
 | **Riverian Physics** | `FisicaSelector`, `FisicaFases`, `FisicaCierre`, `FisicaAnalitica`, `IndiceFredholm` | interface jump and `σ = ±1`, simplex and simplicial metric (`detG_simplecial`, positive quadratic form), Landau potential and thermal bifurcation, critical mass law, cosmological dissipation (Thm 5.7), finite bank, closure residue, grey volume and the **1D index** (`indice_no_nulo_iff_cambio`); and over `ℝ` (Mathlib): Lemma 3.5 (BPS, `bps_factorizacion`), zero modes (`psiPlus_zero`), soliton (`psiSoliton_zero`, `bogomolny_tanh`), softmax, Lemma C.1 and Theorem C.2 (`kerQ_unico`, `indice_formula_C2`, `cuadradoIntegrable_psiSoliton`, `teorema_C2_soliton`) |
 | **Clonic Computing** | `Clonic` | exact integer masses, binary selector (`selector_count`), Darwinian round and its iterate (`massW_darwinIter_G`), siblings and exact contraction, LOGOS with arbitrary quantifier alternation (`runQ_all`), negabinary (`wval`, `wval_inj`, `wval_eq_pn`) |
 
@@ -303,8 +303,8 @@ Details are in [`docs/ESTADO.md`](docs/ESTADO.md).
 
 1. **Cook–Levin (`SAT` is NP-complete)** — the only large piece half done. Closed:
    stages 1–4b-4, that is, the machine's local step, the configuration as bits, the row-form
-   CNF, circuits and Tseitin, the unary mux, dispatch, 28 `doOp` branches and the `br` branch
-   with its five one-bit condensates.
+   CNF, circuits and Tseitin, the unary mux, dispatch, 28 `doOp` branches, the `br` branch with its
+   five one-bit condensates and `enter` (jump and push).
    Missing: the **control branches** (`br`, `enter`, `enterB`, `loopStep`), the **CNF
    constructor** with a polynomial bound, the **global correctness** (with `WF` preserved)
    and the **assembly** `NPHard satLang` / `InNPComplete satLang`. The hardness
@@ -328,9 +328,9 @@ Details are in [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ```
 .
-├── Riveros.lean          root: imports the 43 modules
-├── Riveros/              43 modules (23 846 lines, 1 310 theorems, 396 definitions)
-├── verify/               3 axiom audits (1 435 #print axioms) + CubeDiff sweeps
+├── Riveros.lean          root: imports the 44 modules
+├── Riveros/              44 modules (24 287 lines, 1 328 theorems, 401 definitions)
+├── verify/               3 axiom audits (1 459 #print axioms) + CubeDiff sweeps
 ├── figures/              map of the work (TikZ + PDF + PNG, es/en)
 ├── docs/ESTADO.md        item-by-item status: what's in, what's missing
 ├── LICENSE.txt           proprietary license (Oscar Riveros, 2026)
