@@ -41,6 +41,7 @@ import Riveros.Dispatch
 import Riveros.BranchControl3
 import Riveros.Wf
 import Riveros.ClauseShift
+import Riveros.StepCnf
 
 /-!
 # AuditorÃ­a de axiomas
@@ -1646,3 +1647,13 @@ estÃ¡ ordenado por mÃ³dulo, de la etapa 1 (ecuaciÃ³n SAT) a la etapa 4b-3 
 #print axioms Riveros.Cx.wordClauses_sat
 #print axioms Riveros.Cx.readBits_eq_of_agree
 #print axioms Riveros.Cx.rowOK_of_wordClauses
+#print axioms Riveros.Cx.readBits_split
+#print axioms Riveros.Cx.gateClauses_litsLt
+#print axioms Riveros.Cx.tseitinGates_litsLt
+#print axioms Riveros.Cx.tseitinGates_force
+#print axioms Riveros.Cx.agree_of_gateEqs
+#print axioms Riveros.Cx.rows_glue
+#print axioms Riveros.Cx.acceptClauses
+#print axioms Riveros.Cx.accept_row_pc
+#print axioms Riveros.Cx.tableauCnf
+#print axioms Riveros.Cx.tableau_rows
