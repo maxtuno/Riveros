@@ -43,6 +43,7 @@ import Riveros.Wf
 import Riveros.ClauseShift
 import Riveros.StepCnf
 import Riveros.StepAssemble
+import Riveros.StepBranch
 
 /-!
 # AuditorÃ­a de axiomas
@@ -1676,3 +1677,40 @@ estÃ¡ ordenado por mÃ³dulo, de la etapa 1 (ecuaciÃ³n SAT) a la etapa 4b-3 
 #print axioms Riveros.Cx.gatherBlock_length
 #print axioms Riveros.Cx.gatherBlock_spec
 #print axioms Riveros.Cx.step_gates_of_branches
+#print axioms Riveros.Cx.brBlk
+#print axioms Riveros.Cx.doOpBlk
+#print axioms Riveros.Cx.branchBlk
+#print axioms Riveros.Cx.brOver
+#print axioms Riveros.Cx.doOpOver
+#print axioms Riveros.Cx.branchOver
+#print axioms Riveros.Cx.branchLen
+#print axioms Riveros.Cx.doOpBlk_length
+#print axioms Riveros.Cx.brBlk_length
+#print axioms Riveros.Cx.branchBlk_length
+#print axioms Riveros.Cx.areaOff
+#print axioms Riveros.Cx.areaOff_succ
+#print axioms Riveros.Cx.areaOff_mono
+#print axioms Riveros.Cx.branchAreaAux
+#print axioms Riveros.Cx.branchAreaAux_succ
+#print axioms Riveros.Cx.branchAreaAux_length
+#print axioms Riveros.Cx.branchArea
+#print axioms Riveros.Cx.branchArea_length
+#print axioms Riveros.Cx.branchAreaAux_flatten_length
+#print axioms Riveros.Cx.branchArea_flatten_length
+#print axioms Riveros.Cx.take_append_singleton_le
+#print axioms Riveros.Cx.branchAreaAux_take
+#print axioms Riveros.Cx.branchAreaAux_getElem
+#print axioms Riveros.Cx.branchArea_getElem
+#print axioms Riveros.Cx.chain_blocks_base
+#print axioms Riveros.Cx.branchBlk_spec
+#print axioms Riveros.Cx.branchAreaAux_spec
+#print axioms Riveros.Cx.branchArea_spec
+#print axioms Riveros.Cx.stepF
+#print axioms Riveros.Cx.stepCircuit
+#print axioms Riveros.Cx.stepCircuit_length
+#print axioms Riveros.Cx.stepCircuit_spec
+#print axioms Riveros.Cx.stepCircuit_spec_last
+#print axioms Riveros.Cx.stepCircuit_wf
+#print axioms Riveros.Cx.branchOver_le
+#print axioms Riveros.Cx.areaOff_le
+#print axioms Riveros.Cx.stepCircuit_length_le

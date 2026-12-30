@@ -10,11 +10,11 @@ Biblioteca de matemática formal verificada por el núcleo de Lean 4.
 
 | métrica | valor |
 |---|---|
-| módulos | 46 |
-| líneas de Lean | 26 163 |
-| teoremas y lemas | 1 432 |
-| definiciones | 404 |
-| declaraciones auditadas con `#print axioms` | 1 535 (1 473 en `verify/check_axioms.lean` + 62 de las dos analíticas) |
+| módulos | 50 |
+| líneas de Lean | 28 297 |
+| teoremas y lemas | 1 457 |
+| definiciones | 416 |
+| declaraciones auditadas con `#print axioms` | 1 632 (1 570 en `verify/check_axioms.lean` + 62 de las dos analíticas) |
 | axiomas que aparecen | `propext`, `Classical.choice`, `Quot.sound` (los tres estándar de Lean) |
 | toolchain | `leanprover/lean4:v4.37.1` |
 | versión | `v0.1.0` |
@@ -59,8 +59,8 @@ El consumidor necesita la misma toolchain (`leanprover/lean4:v4.37.1`, fijada en
 La primera vez, con red: `lake exe cache get` (oleans de Mathlib) y `lake build`.
 
 ```bash
-lake build                                        # 44 módulos + raíz → 5 927 jobs, exit 0
-lake env lean verify/check_axioms.lean            # 1 397 #print axioms, exit 0
+lake build                                        # 50 módulos + raíz → 5 939 jobs, exit 0
+lake env lean verify/check_axioms.lean            # 1 570 #print axioms, exit 0
 lake env lean verify/check_axioms_analitico.lean  # 34 #print axioms, exit 0
 lake env lean verify/check_axioms_indice.lean     # 28 #print axioms, exit 0
 lake env lean verify/verify_cubediff.lean         # barrido exhaustivo de CubeDiff, exit 0
@@ -73,7 +73,7 @@ lake env lean verify/verify_cubediff.lean         # barrido exhaustivo de CubeDi
   para **todos** los pares de patrones con `n = 1..4` (9, 81, 729, 6 561 pares) y la cota de
   tamaño de la diferencia. Éxito = exit 0 y ningún par con fallos distintos de 0.
 - Higiene (comprobada quitando comentarios): 0 `sorry`, `admit`, `native_decide`, `unsafe`,
-  `partial`, `axiom`, `implemented_by`, `extern`, `set_option`, `#eval` en los 40 módulos.
+  `partial`, `axiom`, `implemented_by`, `extern`, `set_option`, `#eval` en los 50 módulos.
 - `lake build` emite 197 avisos de estilo (deprecaciones `if_pos`/`if_neg` y argumentos
   `simp` sin usar, todos en módulos tempranos): deuda de estilo, no toca enunciados ni
   axiomas.
@@ -91,7 +91,7 @@ lake env lean verify/verify_cubediff.lean         # barrido exhaustivo de CubeDi
 | **Subcubos y DSOP** | `CubeDiff`, `AddCube`, `CubeInter`, `Witness`, `Dsop`, `Contain`, `Query`, `Dfcnf` | `cubeDiff`/`addCube` (Teo. 4.1), testigo voraz y su coste (Prop. 4.2), COVERTRACE es una DSOP exacta (Teo. 7.3), dualidad DSOP ⇔ DF-CNF (Teo. 4.3), verificador de DSOP |
 | **Fourier y HESS** | `Walsh`, `Hess`, `FourierSparsity`, `Affine`, `AffineGen` | transformada de Walsh–Hadamard y Parseval sobre `Int`, identidad de Fourier de una cláusula, espectro exacto de un cubo (`2^{k(p)}`), Teo. 3.4 para sistemas lineales arbitrarios |
 | **Complejidad** | `Complexity`, `Encoding`, `SatVerifier`, `ComplexityClosure`, `ComplexityInter` | máquina de pila de coste unitario (`St`, `Op`, `Prog`, `run`, `cost`), clases P/NP/coNP y reducciones, `CNF ↔ Word`, **`SAT ∈ NP`** (`verLang_inNP`), cierre de P por ∩, ∪ y complemento bajo la disciplina `noSwap` |
-| **Cook–Levin** (en curso) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch`, `Branch`, `BranchMux`, `BranchTape`, `BranchControl`, `BranchControl2`, `BranchControl3` | etapas 1–4b-4: control explícito y paso local (`flat_exec`), configuración como vector de bits, `rowOK_iff`, circuitos y Tseitin (`tseitin_sat_iff`), mux unario (`muxGates_val`), despacho (`dispatch_row`), **28 de las ramas `doOp`** y **las cuatro ramas de control** (`br` con sus seis condensados, `enter`, `enterB`, `loopStep`) con su teorema de corrección (`asgGates_spec`, `branch_generic`, `branch_at`, `branch_zones`, `readGates_val`, `branch_br_core`, `branch_enter0`, `branch_enter`, `branch_enterB`, `branch_loopStep`) |
+| **Cook–Levin** (en curso) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch`, `Branch`, `BranchMux`, `BranchTape`, `BranchControl`, `BranchControl2`, `BranchControl3`, `Wf`, `ClauseShift`, `StepCnf`, `StepAssemble`, `StepBranch` | etapas 1–4b-5: control explícito y paso local (`flat_exec`), configuración como vector de bits, `rowOK_iff`, circuitos y Tseitin (`tseitin_sat_iff`), mux unario (`muxGates_val`), despacho (`dispatch_row`), **28 de las ramas `doOp`** y **las cuatro ramas de control** (`br` con sus seis condensados, `enter`, `enterB`, `loopStep`) con su teorema de corrección (`asgGates_spec`, `branch_generic`, `branch_at`, `branch_zones`, `readGates_val`, `branch_br_core`, `branch_enter0`, `branch_enter`, `branch_enterB`, `branch_loopStep`) |
 | **Física riveriana** | `FisicaSelector`, `FisicaFases`, `FisicaCierre`, `FisicaAnalitica`, `IndiceFredholm` | salto interfacial y `σ = ±1`, simplex y métrica simplecial (`detG_simplecial`, forma cuadrática positiva), potencial de Landau y bifurcación térmica, ley crítica de masa, disipación cosmológica (Teo. 5.7), banco finito, residuo de cierre, volumen gris e **índice 1D** (`indice_no_nulo_iff_cambio`); y en `ℝ` (Mathlib): Lema 3.5 (BPS, `bps_factorizacion`), modos cero (`psiPlus_zero`), solitón (`psiSoliton_zero`, `bogomolny_tanh`), softmax, Lema C.1 y Teorema C.2 (`kerQ_unico`, `indice_formula_C2`, `cuadradoIntegrable_psiSoliton`, `teorema_C2_soliton`) |
 | **Computación clónica** | `Clonic` | masas enteras exactas, selector binario (`selector_count`), ronda darwiniana e iterada (`massW_darwinIter_G`), hermanos y contracción exacta, LOGOS con alternancia arbitraria de cuantificadores (`runQ_all`), negabinario (`wval`, `wval_inj`, `wval_eq_pn`) |
 
@@ -112,12 +112,14 @@ Cada módulo cita en su cabecera la fuente exacta (documento, teorema) y el íte
 El detalle está en [`docs/ESTADO.md`](docs/ESTADO.md).
 
 1. **Cook–Levin (`SAT` es NP-completo)** — la única pieza grande a medias. Cerrado:
-   etapas 1–4b-4, es decir, el paso local de la máquina, la configuración como bits, la CNF
+   etapas 1–4b-5, es decir, el paso local de la máquina, la configuración como bits, la CNF
    de forma de fila, circuitos y Tseitin, el mux unario, el despacho, 28 ramas `doOp`, la rama `br` con sus seis condensados de un bit, `enter` (salto y apilado), `enterB` (contador leído de la fila) y `loopStep` (bucle).
-   Faltan: el **constructor
-   de CNF** con cota polinómica, la **corrección global** (con `WF` preservada) y el
-   **ensamblaje** `NPHard satLang` / `InNPComplete satLang`. Con ella caen también las
-   clasificaciones de dureza (`R ⊆ U(F)` es coNP-completo).
+   Cerrado además el **constructor de CNF** del tableau (`tableauCnf`, `tableau_rows`), el
+   **área de ramas** y el **circuito de paso completo** (`stepCircuit_spec`: salida en las
+   últimas `cfgLen` variables) con su cota de tamaño (`stepCircuit_length_le`).
+   Faltan: el empaquetado `IsPolyComputable` de esa cota, la **corrección global** (con
+   `WF` preservada) y el **ensamblaje** `NPHard satLang` / `InNPComplete satLang`. Con
+   ella caen también las clasificaciones de dureza (`R ⊆ U(F)` es coNP-completo).
 2. **Elevación prima** (`P5.1`–`P5.8`): `N⁺_F`, `N⁻_F`, perfil de violaciones,
    `ω(N⁻_F) = log₂ τ(N⁻_F)`, leyes `log₂`. Requiere construir aritmética prima en el núcleo.
 3. **Simetría, rango y compresión** (`P10.1`–`P10.5`: Burnside firmado, bloques
@@ -201,11 +203,11 @@ Formal mathematics library verified by the Lean 4 kernel.
 
 | metric | value |
 |---|---|
-| modules | 49 |
-| lines of Lean | 27 229 |
-| theorems and lemmas | 1 432 |
-| definitions | 404 |
-| declarations audited with `#print axioms` | 1 595 (1 533 in `verify/check_axioms.lean` + 62 from the two analytic audits) |
+| modules | 50 |
+| lines of Lean | 28 297 |
+| theorems and lemmas | 1 457 |
+| definitions | 416 |
+| declarations audited with `#print axioms` | 1 632 (1 570 in `verify/check_axioms.lean` + 62 from the two analytic audits) |
 | axioms that appear | `propext`, `Classical.choice`, `Quot.sound` (the three standard Lean axioms) |
 | toolchain | `leanprover/lean4:v4.37.1` |
 | version | `v0.1.0` |
@@ -250,8 +252,8 @@ The consumer needs the same toolchain (`leanprover/lean4:v4.37.1`, pinned in
 First time, with network: `lake exe cache get` (Mathlib oleans) and `lake build`.
 
 ```bash
-lake build                                        # 44 modules + root → 5 927 jobs, exit 0
-lake env lean verify/check_axioms.lean            # 1 397 #print axioms, exit 0
+lake build                                        # 50 modules + root → 5 939 jobs, exit 0
+lake env lean verify/check_axioms.lean            # 1 570 #print axioms, exit 0
 lake env lean verify/check_axioms_analitico.lean  # 34 #print axioms, exit 0
 lake env lean verify/check_axioms_indice.lean     # 28 #print axioms, exit 0
 lake env lean verify/verify_cubediff.lean         # exhaustive CubeDiff sweep, exit 0
@@ -264,7 +266,7 @@ lake env lean verify/verify_cubediff.lean         # exhaustive CubeDiff sweep, e
   for **all** pairs of patterns with `n = 1..4` (9, 81, 729, 6 561 pairs) and the size bound
   on the difference. Success = exit 0 and no pair with a non-zero failure count.
 - Hygiene (checked with comments stripped): 0 `sorry`, `admit`, `native_decide`, `unsafe`,
-  `partial`, `axiom`, `implemented_by`, `extern`, `set_option`, `#eval` in the 40 modules.
+  `partial`, `axiom`, `implemented_by`, `extern`, `set_option`, `#eval` in the 50 modules.
 - `lake build` emits 197 style warnings (deprecated `if_pos`/`if_neg` and unused `simp`
   arguments, all in early modules): style debt, it touches neither statements nor axioms.
 - The analytic layer of Riverian Physics (`Riveros/FisicaAnalitica.lean`,
@@ -281,7 +283,7 @@ lake env lean verify/verify_cubediff.lean         # exhaustive CubeDiff sweep, e
 | **Subcubes and DSOP** | `CubeDiff`, `AddCube`, `CubeInter`, `Witness`, `Dsop`, `Contain`, `Query`, `Dfcnf` | `cubeDiff`/`addCube` (Thm 4.1), greedy witness and its cost (Prop. 4.2), COVERTRACE is an exact DSOP (Thm 7.3), DSOP ⇔ DF-CNF duality (Thm 4.3), DSOP verifier |
 | **Fourier and HESS** | `Walsh`, `Hess`, `FourierSparsity`, `Affine`, `AffineGen` | Walsh–Hadamard transform and Parseval over `Int`, Fourier identity of a clause, exact spectrum of a cube (`2^{k(p)}`), Thm 3.4 for arbitrary linear systems |
 | **Complexity** | `Complexity`, `Encoding`, `SatVerifier`, `ComplexityClosure`, `ComplexityInter` | unit-cost stack machine (`St`, `Op`, `Prog`, `run`, `cost`), classes P/NP/coNP and reductions, `CNF ↔ Word`, **`SAT ∈ NP`** (`verLang_inNP`), closure of P under ∩, ∪ and complement under the `noSwap` discipline |
-| **Cook–Levin** (in progress) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch`, `Branch`, `BranchMux`, `BranchTape`, `BranchControl`, `BranchControl2`, `BranchControl3` | stages 1–4b-4: explicit control and local step (`flat_exec`), configuration as a bit vector, `rowOK_iff`, circuits and Tseitin (`tseitin_sat_iff`), unary mux (`muxGates_val`), dispatch (`dispatch_row`), **28 of the `doOp` branches** and **the four control branches** (`br` with its six condensates, `enter`, `enterB`, `loopStep`) with their correctness theorem (`asgGates_spec`, `branch_generic`, `branch_at`, `branch_zones`, `readGates_val`, `branch_br_core`, `branch_enter0`, `branch_enter`, `branch_enterB`, `branch_loopStep`) |
+| **Cook–Levin** (in progress) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch`, `Branch`, `BranchMux`, `BranchTape`, `BranchControl`, `BranchControl2`, `BranchControl3`, `Wf`, `ClauseShift`, `StepCnf`, `StepAssemble`, `StepBranch` | stages 1–4b-5: explicit control and local step (`flat_exec`), configuration as a bit vector, `rowOK_iff`, circuits and Tseitin (`tseitin_sat_iff`), unary mux (`muxGates_val`), dispatch (`dispatch_row`), **28 of the `doOp` branches** and **the four control branches** (`br` with its six condensates, `enter`, `enterB`, `loopStep`) with their correctness theorem (`asgGates_spec`, `branch_generic`, `branch_at`, `branch_zones`, `readGates_val`, `branch_br_core`, `branch_enter0`, `branch_enter`, `branch_enterB`, `branch_loopStep`) |
 | **Riverian Physics** | `FisicaSelector`, `FisicaFases`, `FisicaCierre`, `FisicaAnalitica`, `IndiceFredholm` | interface jump and `σ = ±1`, simplex and simplicial metric (`detG_simplecial`, positive quadratic form), Landau potential and thermal bifurcation, critical mass law, cosmological dissipation (Thm 5.7), finite bank, closure residue, grey volume and the **1D index** (`indice_no_nulo_iff_cambio`); and over `ℝ` (Mathlib): Lemma 3.5 (BPS, `bps_factorizacion`), zero modes (`psiPlus_zero`), soliton (`psiSoliton_zero`, `bogomolny_tanh`), softmax, Lemma C.1 and Theorem C.2 (`kerQ_unico`, `indice_formula_C2`, `cuadradoIntegrable_psiSoliton`, `teorema_C2_soliton`) |
 | **Clonic Computing** | `Clonic` | exact integer masses, binary selector (`selector_count`), Darwinian round and its iterate (`massW_darwinIter_G`), siblings and exact contraction, LOGOS with arbitrary quantifier alternation (`runQ_all`), negabinary (`wval`, `wval_inj`, `wval_eq_pn`) |
 
@@ -302,13 +304,15 @@ Each module cites in its header the exact source (document, theorem) and the pla
 Details are in [`docs/ESTADO.md`](docs/ESTADO.md).
 
 1. **Cook–Levin (`SAT` is NP-complete)** — the only large piece half done. Closed:
-   stages 1–4b-4, that is, the machine's local step, the configuration as bits, the row-form
+   stages 1–4b-5, that is, the machine's local step, the configuration as bits, the row-form
    CNF, circuits and Tseitin, the unary mux, dispatch, 28 `doOp` branches, the `br` branch with its
    six one-bit condensates, `enter` (jump and push), `enterB` (counter from the row) and `loopStep` (loop).
-   Missing: the **CNF
-   constructor** with a polynomial bound, the **global correctness** (with `WF` preserved)
-   and the **assembly** `NPHard satLang` / `InNPComplete satLang`. The hardness
-   classifications fall with it (`R ⊆ U(F)` is coNP-complete).
+   Closed as well: the tableau's **CNF constructor** (`tableauCnf`, `tableau_rows`), the
+   **branch area** and the **full step circuit** (`stepCircuit_spec`: output in the last
+   `cfgLen` variables) with its size bound (`stepCircuit_length_le`).
+   Missing: the `IsPolyComputable` packaging of that bound, the **global correctness**
+   (with `WF` preserved) and the **assembly** `NPHard satLang` / `InNPComplete satLang`.
+   The hardness classifications fall with it (`R ⊆ U(F)` is coNP-complete).
 2. **Prime elevation** (`P5.1`–`P5.8`): `N⁺_F`, `N⁻_F`, violation profile,
    `ω(N⁻_F) = log₂ τ(N⁻_F)`, `log₂` laws. Requires building prime arithmetic in the core.
 3. **Symmetry, rank and compression** (`P10.1`–`P10.5`: signed Burnside, tensor
@@ -328,9 +332,9 @@ Details are in [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ```
 .
-├── Riveros.lean          root: imports the 49 modules
-├── Riveros/              49 modules (27 229 lines, 1 432 theorems, 404 definitions)
-├── verify/               3 axiom audits (1 595 #print axioms) + CubeDiff sweeps
+├── Riveros.lean          root: imports the 50 modules
+├── Riveros/              50 modules (28 297 lines, 1 457 theorems, 416 definitions)
+├── verify/               3 axiom audits (1 632 #print axioms) + CubeDiff sweeps
 ├── figures/              map of the work (TikZ + PDF + PNG, es/en)
 ├── docs/ESTADO.md        item-by-item status: what's in, what's missing
 ├── LICENSE.txt           proprietary license (Oscar Riveros, 2026)

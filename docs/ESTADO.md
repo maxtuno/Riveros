@@ -9,20 +9,20 @@ Leyenda: `LISTO` (compila sin `sorry`, sin axiomas añadidos) · `EN CURSO` ·
 Cifras verificadas el 2026-12-30 (medidas sobre esta misma copia, ya unificada: **todo**
 el paquete vive en `Riveros/` y depende de Mathlib `v4.37.1`):
 
-- **45 módulos**, **24 411 líneas**, **1 332 teoremas y lemas**, **405 definiciones**,
-  78 `example`.
-- `lake build` → exit 0, **5 929 jobs** (los 42 módulos; Mathlib entra por oleans de
+- **50 módulos**, **28 297 líneas**, **1 457 teoremas y lemas**, **416 definiciones**,
+  96 `example`.
+- `lake build` → exit 0, **5 939 jobs** (los 50 módulos; Mathlib entra por oleans de
   caché), con los avisos de estilo de siempre (deprecaciones `if_pos`/`if_neg` y
   argumentos `simp` sin usar en módulos tempranos) más el aviso de Mathlib sobre el
   sistema de módulos; ninguno toca enunciados ni axiomas.
-- `verify/check_axioms.lean` → exit 0, **1 404** `#print axioms` (= los 1 328 teoremas y
-  lemas + 69 definiciones/estructuras; 44 de ellos de `BranchControl`/`BranchControl2`);
-  **0 `sorryAx`**, sólo `propext`, `Classical.choice`, `Quot.sound`.
+- `verify/check_axioms.lean` → exit 0, **1 570** `#print axioms` (= los 1 457 teoremas y
+  lemas + definiciones y estructuras); **0 `sorryAx`**, sólo `propext`, `Classical.choice`,
+  `Quot.sound`.
 - `verify/check_axioms_analitico.lean` (34) y `verify/check_axioms_indice.lean` (28)
   → exit 0, **0 `sorryAx`**, sólo los tres axiomas estándar. Total auditado del
-  paquete: **1 466** `#print axioms`.
+  paquete: **1 632** `#print axioms`.
 - Higiene (código sin comentarios): 0 `sorry` / `admit` / `native_decide` / `unsafe` /
-  `partial` / `axiom` / `implemented_by` / `@[extern` / `set_option` / `#eval` en los 45
+  `partial` / `axiom` / `implemented_by` / `@[extern` / `set_option` / `#eval` en los 50
   módulos.
 - `verify/verify_cubediff.lean` → exit 0; cobertura y disjunción de `cubeDiff` para todos
   los pares de patrones con `n = 1..4` (9, 81, 729, 6561 pares), 0 fallos.
@@ -161,7 +161,7 @@ Locality / Soft Causal Cones, TCOC, Autorreferencia Segura. Varias exigen Mathli
 | 4b-3 | `Dispatch` | ensamblado por instrucción (**`dispatch_row`**, `isPc_onehot`) | **LISTO** |
 | 4b-4 | `Branch`, `BranchMux`, `BranchTape`, `BranchControl`, `BranchControl2`, `BranchControl3` | trancha 1: 12 ramas de registro (`asgGates_spec`, `branch_generic`); trancha 2: 7 ramas con lectura a posicion variable (`readGates_val`, `branch_at`); trancha 3: 9 ramas que escriben en las cintas (`asgZones`, `branch_zones`, `wf_push_desborda`); trancha 4: **las cuatro ramas de control** `br c e` (los seis condensados, incluido `readEnd`), `enter 0`, `enter k`, `enterB`, `loopStep` | **LISTO** |
 | 4b-4 (trancha 4) | `BranchControl`, `BranchControl2`, `BranchControl3` | ramas de control: `br` con `outIs`/`flagIs`/`accIs`/`auxEmpty`/`readLt`/`readEnd`; `enter 0`; `enter k`; `enterB` (`bound_val_unary`, `pushFn_val`, `muxBlock_val`, `enterBBlock`, `branch_enterB`); `loopStep` (`loopCond_eval`, `csDecZone_val`, `csPopZone_val`, `pcSwGate_eval`, `loopStepBlock`, `branch_loopStep`) | **LISTO** |
-| 4b-5 | `ClauseShift`, `StepCnf`, `StepAssemble` | **EN CURSO** â€” partes 1-3 LISTAS: cota de literales (`formClauses_litsLt`), CNF desplazada por fila (`cnfSat_rowsCnf`), **pegado del Tseitin** (`rows_glue`), aceptaciÃ³n (`accept_row_pc`), **`tableau_rows`**, y el **motor de ensamblado**: `chain_blocks` (encadenar bloques de rama), `dispLayers_spec` (cadena de despachos por `pc`), `gatherBlock_spec` y **`step_gates_of_branches`**. Falta instanciar las 38 ramas y la cota `IsPolyComputable` | **EN CURSO** |
+| 4b-5 | `ClauseShift`, `StepCnf`, `StepAssemble`, `StepBranch` | **EN CURSO** â€” partes 1-3 LISTAS: cota de literales (`formClauses_litsLt`), CNF desplazada por fila (`cnfSat_rowsCnf`), **pegado del Tseitin** (`rows_glue`), aceptaciÃ³n (`accept_row_pc`), **`tableau_rows`**, y el **motor de ensamblado**: `chain_blocks` (encadenar bloques de rama), `dispLayers_spec` (cadena de despachos por `pc`), `gatherBlock_spec` y **`step_gates_of_branches`**. Parte 4 (ronda 51, `StepBranch`): **`branchBlk_spec`** (las 38 formas de `Instr` en un solo teorema), **`branchArea_spec`** (el área de ramas, un bloque por posición del contador), **`stepCircuit`/`stepCircuit_spec`** (el circuito de paso completo: área + despacho + recogida; salida en las últimas `cfgLen` variables) y **`stepCircuit_length_le`** (cota polinómica del tamaño). Falta el empaquetado `IsPolyComputable` | **EN CURSO** |
 | 4b-6 | `Wf` | **parte 1 LISTA**: el paso local preserva `WF` (`bound_val_le`, 24 `wf_*` — 19 nuevas más las 8 de `BranchTape`, `Room`, **`wf_stepI`**, **`wf_reachI`**, **`rowOK_stepI`**, **`decCfg_step`**: la fila siguiente de una fila válida es válida) | **EN CURSO**: falta la corrección global (la CNF es satisfacible ⇔ hay testigo que acepta), que depende de 4b-5 |
 | 4b-7 | — | ensamblaje: `NPHard satLang`, `InNPComplete satLang` | PENDIENTE |
 

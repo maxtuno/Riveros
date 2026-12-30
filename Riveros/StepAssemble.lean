@@ -207,7 +207,7 @@ def dispOut (L k B0 : Nat) : Nat := B0 + k * (4 * (L + 1) - 1) + (4 * (L + 1) - 
 theorem dispLayers_spec {L D : Nat} {x : Word} (hrow : rowOK L D x = true)
     (gs0 : List Gate) (hgs0 : GateWFList x gs0)
     (f : Nat → Nat) (w : Word)
-    (hf : ∀ t, t < L + 1 → ∀ bit, bit < cfgLen L D → f t + bit < gs0.length)
+    (hf : ∀ t, t < L + 1 → ∀ bit, bit < cfgLen L D → f t + bit < x.length + gs0.length)
     (hval : ∀ bit, bit < cfgLen L D →
       (vars x gs0).getD (f (decCfg L D x).pc + bit) false = w.getD bit false) :
     ∀ n (bit0 : Nat), bit0 + n ≤ cfgLen L D →
@@ -330,7 +330,7 @@ despacho más la recogida producen `w` entera en un campo contiguo. -/
 theorem step_gates_of_branches {L D : Nat} {x : Word} (hrow : rowOK L D x = true)
     (gs0 : List Gate) (hgs0 : GateWFList x gs0)
     (f : Nat → Nat) (w : Word)
-    (hf : ∀ t, t < L + 1 → ∀ bit, bit < cfgLen L D → f t + bit < gs0.length)
+    (hf : ∀ t, t < L + 1 → ∀ bit, bit < cfgLen L D → f t + bit < x.length + gs0.length)
     (hval : ∀ bit, bit < cfgLen L D →
       (vars x gs0).getD (f (decCfg L D x).pc + bit) false = w.getD bit false) :
     GateWFList x (gs0 ++ dispLayers L D f (cfgLen L D) 0 (x.length + gs0.length)

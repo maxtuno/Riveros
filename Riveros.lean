@@ -9,6 +9,7 @@ import Riveros.Wf
 import Riveros.ClauseShift
 import Riveros.StepCnf
 import Riveros.StepAssemble
+import Riveros.StepBranch
 import Riveros.BranchMux
 import Riveros.BranchTape
 import Riveros.Builder
@@ -51,7 +52,7 @@ import Riveros.Witness
 /-!
 # Riveros — formalización en Lean 4 de las Obras de Oscar Riveros
 
-Raíz de la biblioteca: importa los 45 módulos del proyecto. Con
+Raíz de la biblioteca: importa los 50 módulos del proyecto. Con
 
 ```lean
 import Riveros
