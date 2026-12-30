@@ -6,27 +6,30 @@ Leyenda: `LISTO` (compila sin `sorry`, sin axiomas añadidos) · `EN CURSO` ·
 `PENDIENTE` · `BLOQUEADO` (requiere Mathlib o un desarrollo previo grande) ·
 `RETIRADO` (fuera del alcance de formalización por decisión del investigador).
 
-Cifras verificadas el 2026-12-29 (medidas sobre esta misma copia):
+Cifras verificadas el 2026-12-30 (medidas sobre esta misma copia, ya unificada: **todo**
+el paquete vive en `Riveros/` y depende de Mathlib `v4.37.1`):
 
-- **40 módulos**, **22 669 líneas**, **1 250 teoremas y lemas**, **373 definiciones**,
-  73 `example`.
-- `lake build` → exit 0, **85 jobs**, **25 s** desde cero (sin `.lake`), con 197 avisos de
-  estilo (deprecaciones `if_pos`/`if_neg` y argumentos `simp` sin usar, todos en módulos
-  tempranos; ninguno toca enunciados ni axiomas).
-- `verify/check_axioms.lean` → exit 0, **1 352** `#print axioms` = los 1 250 teoremas y
-  lemas (comprobado: 0 sin auditar → `Riveros/*.lean` cruce de nombres) más 102
-  definiciones/estructuras. De ellas, 1 253 dependen de algún axioma y 99 de ninguno;
-  axiomas usados: `propext` (1 248), `Classical.choice` (960), `Quot.sound` (913);
-  **0 `sorryAx`**.
+- **43 módulos**, **23 846 líneas**, **1 310 teoremas y lemas**, **396 definiciones**,
+  76 `example`.
+- `lake build` → exit 0, **5 925 jobs** (los 42 módulos; Mathlib entra por oleans de
+  caché), con los avisos de estilo de siempre (deprecaciones `if_pos`/`if_neg` y
+  argumentos `simp` sin usar en módulos tempranos) más el aviso de Mathlib sobre el
+  sistema de módulos; ninguno toca enunciados ni axiomas.
+- `verify/check_axioms.lean` → exit 0, **1 373** `#print axioms` (= los 1 310 teoremas y
+  lemas + 63 definiciones/estructuras; 21 de ellos de `BranchControl`); **0 `sorryAx`**,
+  sólo `propext`, `Classical.choice`, `Quot.sound`.
+- `verify/check_axioms_analitico.lean` (34) y `verify/check_axioms_indice.lean` (28)
+  → exit 0, **0 `sorryAx`**, sólo los tres axiomas estándar. Total auditado del
+  paquete: **1 435** `#print axioms`.
 - Higiene (código sin comentarios): 0 `sorry` / `admit` / `native_decide` / `unsafe` /
-  `partial` / `axiom` / `implemented_by` / `@[extern` / `set_option` / `#eval` en los 40
+  `partial` / `axiom` / `implemented_by` / `@[extern` / `set_option` / `#eval` en los 43
   módulos.
 - `verify/verify_cubediff.lean` → exit 0; cobertura y disjunción de `cubeDiff` para todos
   los pares de patrones con `n = 1..4` (9, 81, 729, 6561 pares), 0 fallos.
-- CI: `.github/workflows/build.yml` (build + auditoría + barrido). **Ejecutado el
-  2026-12-29 en GitHub Actions y en verde** (job `lean`, 1 m 38 s): `Build completed
-  successfully (85 jobs)`, `declaraciones auditadas: 1352`, `lineas con axiomas distintos
-  de los tres estandar: 0`, sin fallos en el barrido de `CubeDiff`.
+- CI: el flujo de `.github/workflows` se retiró (ronda 32); la verificación es local y
+  reproducible con los cuatro comandos de arriba. En la última ejecución en Actions
+  (2026-12-29, job `lean`, 1 m 38 s) salió en verde con `declaraciones auditadas: 1352`
+  y `lineas con axiomas distintos de los tres estandar: 0`.
 - Repositorio: `maxtuno/Riveros`, **PRIVATE** (comprobado por API el 2026-12-29). El
   contenido anterior del remoto (un informe de mercado del arte: 7 PNG + un README) fue
   reemplazado por esta biblioteca en el push de `0d7ffde`; se conservó una copia local del
@@ -156,8 +159,8 @@ Locality / Soft Causal Cones, TCOC, Autorreferencia Segura. Varias exigen Mathli
 | 4b-1 | `Trans` | despacho por contador (`isPc_iff_pc`, `jmp_row`) | **LISTO** |
 | 4b-2 | `Mux` | mux unario (**`muxGates_val`**, `orChain_val`, `selGates_val`) | **LISTO** |
 | 4b-3 | `Dispatch` | ensamblado por instrucción (**`dispatch_row`**, `isPc_onehot`) | **LISTO** |
-| 4b-4 | `Branch`, `BranchMux`, `BranchTape` | trancha 1: 12 ramas de registro (`asgGates_spec`, `branch_generic`); trancha 2: 7 ramas con lectura a posición variable (`readGates_val`, `branch_at`); trancha 3: 9 ramas que escriben en las cintas (`asgZones`, `branch_zones`, `wf_push_desborda`) | **EN CURSO**: falta la trancha 4 |
-| 4b-4 (trancha 4) | — | ramas de control: `br c e` (5 condensados y `readEnd`), `enter`, `enterB`, `loopStep` | PENDIENTE |
+| 4b-4 | `Branch`, `BranchMux`, `BranchTape`, `BranchControl` | trancha 1: 12 ramas de registro (`asgGates_spec`, `branch_generic`); trancha 2: 7 ramas con lectura a posición variable (`readGates_val`, `branch_at`); trancha 3: 9 ramas que escriben en las cintas (`asgZones`, `branch_zones`, `wf_push_desborda`); trancha 4 (parte 1): **la rama `br`** con sus cinco condensados de un bit (`asgGateList_spec`, `pcSelGate_eval`, `branch_br_core`/`pos`/`neg`, `branch_br_outIs`/`flagIs`/`accIs`/`auxEmpty`/`readLt`) | **EN CURSO**: falta `enter`, `enterB`, `loopStep` |
+| 4b-4 (trancha 4) | `BranchControl` | ramas de control: `br c e` (5 condensados; falta `readEnd`), `enter`, `enterB`, `loopStep` | **EN CURSO** |
 | 4b-5 | — | constructor de CNF con cota `IsPolyComputable` | PENDIENTE |
 | 4b-6 | — | corrección global (la CNF es satisfacible ⇔ hay testigo que acepta), con `WF` preservada por `stepCfg` | PENDIENTE |
 | 4b-7 | — | ensamblaje: `NPHard satLang`, `InNPComplete satLang` | PENDIENTE |
@@ -181,12 +184,14 @@ Capa **algebraica y discreta** del tratado *Fisica Riveriana*, en `ℚ`/`ℤ`/`L
   `indice_uno`, `indice_menos_uno`, **`indice_no_nulo_iff_cambio`** (Teo. 4.3, Cor. 4.4,
   Teo. C.2).
 
-Capa **analítica** (`analitico/`, lib `Analitico`; importa Mathlib `v4.37.1`):
-`FisicaAnalitica.lean` (328 líneas, 21 teoremas: Lema 3.5 BPS, Lema 4.2 modos cero,
-solitón, softmax en `ℝ`) e `IndiceFredholm.lean` (328 líneas, 23 teoremas: `kerQ_unico`,
-núcleos disjuntos, `indice_formula_C2`, `∫ cosh^{−2m} < ∞`, `teorema_C2_soliton`).
-Ambos auditados (34 y 28 `#print axioms`) con los mismos tres axiomas estándar.
-`lake build Analitico` → exit 0, 5 845 jobs.
+Capa **analítica** (ya dentro de la misma lib `Riveros`, con Mathlib `v4.37.1`):
+`Riveros/FisicaAnalitica.lean` (326 líneas, 21 teoremas: Lema 3.5 BPS, Lema 4.2 modos
+cero, solitón, softmax en `ℝ`, 13 definiciones) y `Riveros/IndiceFredholm.lean`
+(328 líneas, 23 teoremas: `kerQ_unico`, núcleos disjuntos, `indice_formula_C2`,
+`∫ cosh^{−2m} < ∞`, `teorema_C2_soliton`, 5 definiciones). Ambos auditados
+(`verify/check_axioms_analitico.lean`, 34 `#print axioms`, y
+`verify/check_axioms_indice.lean`, 28) con los mismos tres axiomas estándar y sin
+`sorryAx`. `lake build` los compila junto con el resto (no hay lib aparte).
 
 **No** se formaliza ni se reclama: teoría de operadores de Fredholm sobre `H¹(ℝ) → L²(ℝ)`,
 no normalizabilidad de `ψ₋` en el solitón, reducción de Schur con gap (ap. D), `D_KL`
@@ -219,6 +224,9 @@ negabinario (`wval`, `wval_horner`, `wval_eq_pn`, `wval_inj`).
 4. **Física riveriana y Computación clónica**: los enunciados de Lean son *traducciones* al
    lenguaje discreto. `[DEMOSTRADO]` se refiere al enunciado de Lean escrito; su lectura
    como el resultado del tratado es `[MODELO]`.
-5. **Mathlib**: todo lo de `Riveros/` importa sólo `Init`. `analitico/` es la única parte
-   que necesita Mathlib (`v4.37.1`): es la lib `Analitico` (`lake build Analitico`) y queda
-   fuera de `defaultTargets`, así que `lake build` compila sólo `Riveros`.
+5. **Mathlib**: el paquete **entero** depende de Mathlib `v4.37.1` (`lakefile.toml` tiene un
+   solo `[[require]]` y una sola lib `Riveros`, con `roots = ["Riveros"]`). La carpeta
+   `analitico/` se disolvió (2026-12-30): sus dos módulos viven en `Riveros/`
+   (`FisicaAnalitica`, `IndiceFredholm`) y sus auditorías en `verify/`. Los 40 módulos
+   anteriores siguen importando sólo `Init` (núcleo), que es una propiedad de sus
+   pruebas, no una restricción del paquete.

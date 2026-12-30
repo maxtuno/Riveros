@@ -10,21 +10,15 @@ defaultTargets = ["Riveros"]
 #
 # y en el código: `import Riveros`.
 
-# `Riveros/` sólo usa el núcleo de Lean 4 (`Init`), pero la capa analítica
-# (`analitico/`) necesita Mathlib. Misma toolchain: rev `v4.37.1`.
+# El paquete entero (todos los módulos viven en `Riveros/`) depende de Mathlib.
+# Misma toolchain: rev `v4.37.1`.
 # Primera vez, con red: `lake exe cache get` (descarga los oleans) y `lake build`.
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.37.1"
 
+# Una sola biblioteca: `Riveros/` (los 42 módulos, incluida la capa analítica en ℝ).
 [[lean_lib]]
 name = "Riveros"
 roots = ["Riveros"]
-
-# Capa analítica (Fisica riveriana en ℝ): `lake build Analitico`.
-# Fuera de `defaultTargets`, así que `lake build` no depende de Mathlib.
-[[lean_lib]]
-name = "Analitico"
-srcDir = "analitico"
-roots = ["FisicaAnalitica", "IndiceFredholm", "check_axioms_analitico", "check_axioms_indice"]

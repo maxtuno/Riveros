@@ -1,4 +1,4 @@
-import FisicaAnalitica
+import Riveros.FisicaAnalitica
 
 #print axioms Riveros.Fisica.Analitico.cosh_ne_zero
 #print axioms Riveros.Fisica.Analitico.hasDerivAt_tanh

@@ -9,18 +9,16 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 /-!
 # Fisica Riveriana — capa analítica (requiere Mathlib)
 
-Complemento de `Riveros.Fisica*` (capa algebraica y discreta en `ℚ`/`ℤ`, núcleo de
-Lean, sin Mathlib). Aquí se formalizan los enunciados **analíticos** del tratado
+Complemento de `Riveros.Fisica*` (capa algebraica y discreta en `ℚ`/`ℤ`). Aquí se
+formalizan los enunciados **analíticos** del tratado
 `docs/important/fisica-riveriana/Fisica-Riveriana.tex` que necesitan `ℝ`,
 derivadas e integrales.
 
-Este fichero **no** forma parte del paquete `riveros` (`lakefile.toml` no declara
-Mathlib: `lake build` compila sólo `Riveros/*.lean`). Se compila aparte, con
-Mathlib de `.lean-packages` (offline):
+Es un módulo más de la biblioteca `Riveros` (el paquete depende de Mathlib
+`v4.37.1`; ver `lakefile.toml`). Se compila con `lake build` y se audita con
 
 ```powershell
-python tools/mathlib_check.py -o analitico/FisicaAnalitica.olean analitico/FisicaAnalitica.lean
-python tools/mathlib_check.py analitico/check_axioms_analitico.lean
+lake env lean verify/check_axioms_analitico.lean   # 34 #print axioms
 ```
 
 Resultados:

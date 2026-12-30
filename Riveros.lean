@@ -2,6 +2,7 @@ import Riveros.AddCube
 import Riveros.Affine
 import Riveros.AffineGen
 import Riveros.Branch
+import Riveros.BranchControl
 import Riveros.BranchMux
 import Riveros.BranchTape
 import Riveros.Builder
@@ -22,11 +23,13 @@ import Riveros.Dfcnf
 import Riveros.Dispatch
 import Riveros.Dsop
 import Riveros.Encoding
+import Riveros.FisicaAnalitica
 import Riveros.FisicaCierre
 import Riveros.FisicaFases
 import Riveros.FisicaSelector
 import Riveros.FourierSparsity
 import Riveros.Hess
+import Riveros.IndiceFredholm
 import Riveros.Machine
 import Riveros.MaskAlgebra
 import Riveros.Mux
@@ -42,7 +45,7 @@ import Riveros.Witness
 /-!
 # Riveros — formalización en Lean 4 de las Obras de Oscar Riveros
 
-Raíz de la biblioteca: importa los 40 módulos del proyecto. Con
+Raíz de la biblioteca: importa los 43 módulos del proyecto. Con
 
 ```lean
 import Riveros
@@ -75,9 +78,11 @@ Recorrido por dependencias:
   métrica simplecial inducida, conteo de potencias), `Riveros.FisicaFases`
   (potencial de Landau, bifurcación térmica, ley crítica de masa, disipación),
   `Riveros.FisicaCierre` (banco finito, módulo de certificación, residuo de
-  cierre, volumen gris, superficie de falsación, índice 1D). Estatuto: la capa
-  algebraica y discreta del tratado; la parte analítica no se formaliza.
+  cierre, volumen gris, superficie de falsación, índice 1D) y la **capa analítica
+  en `ℝ`** (Mathlib): `Riveros.FisicaAnalitica` (BPS, modos cero, solitón, softmax)
+  y `Riveros.IndiceFredholm` (Lema C.1 y Teorema C.2: `kerQ_unico`, `indice_formula_C2`,
+  `cuadradoIntegrable_psiSoliton`, `teorema_C2_soliton`).
 
-Todo se apoya sólo en el núcleo de Lean 4 (`Init`). Estado y fuentes en
+El paquete depende de Mathlib `v4.37.1` (`lakefile.toml`). Estado y fuentes en
 `../docs/PLAN_PRUEBAS_LEAN.md`.
 -/

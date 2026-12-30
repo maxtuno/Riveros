@@ -1,4 +1,4 @@
-import FisicaAnalitica
+import Riveros.FisicaAnalitica
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 /-!
 # Fisica Riveriana — capa analítica: Lema C.1 y Teorema C.2 (índice fermiónico 1D)
 
-Complemento de `analitico/FisicaAnalitica.lean`. Se formalizan los enunciados del
+Complemento de `Riveros/FisicaAnalitica.lean`. Se formalizan los enunciados del
 apéndice C del tratado (`docs/important/fisica-riveriana/cuerpo/apC.tex`) y del capítulo 4
 (localización quiral):
 

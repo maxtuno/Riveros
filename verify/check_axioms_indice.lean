@@ -1,4 +1,4 @@
-import IndiceFredholm
+import Riveros.IndiceFredholm
 
 #print axioms Riveros.Fisica.Analitico.esSolucionQ
 #print axioms Riveros.Fisica.Analitico.esSolucionQdag
