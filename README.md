@@ -10,11 +10,11 @@ Biblioteca de matemática formal verificada por el núcleo de Lean 4.
 
 | métrica | valor |
 |---|---|
-| módulos | 45 |
-| líneas de Lean | 25 774 |
-| teoremas y lemas | 1 356 |
-| definiciones | 388 |
-| declaraciones auditadas con `#print axioms` | 1 503 (1 441 en `verify/check_axioms.lean` + 62 de las dos analíticas) |
+| módulos | 46 |
+| líneas de Lean | 26 163 |
+| teoremas y lemas | 1 386 |
+| definiciones | 390 |
+| declaraciones auditadas con `#print axioms` | 1 535 (1 473 en `verify/check_axioms.lean` + 62 de las dos analíticas) |
 | axiomas que aparecen | `propext`, `Classical.choice`, `Quot.sound` (los tres estándar de Lean) |
 | toolchain | `leanprover/lean4:v4.37.1` |
 | versión | `v0.1.0` |
@@ -137,9 +137,9 @@ El detalle está en [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ```
 .
-├── Riveros.lean          raíz: importa los 45 módulos
-├── Riveros/              45 módulos (25 774 líneas, 1 356 teoremas, 388 definiciones)
-├── verify/               3 auditorías de axiomas (1 503 #print axioms) + barridos de CubeDiff
+├── Riveros.lean          raíz: importa los 46 módulos
+├── Riveros/              46 módulos (26 163 líneas, 1 386 teoremas, 390 definiciones)
+├── verify/               3 auditorías de axiomas (1 535 #print axioms) + barridos de CubeDiff
 ├── figures/              mapa de la obra (TikZ + PDF + PNG, es/en)
 ├── docs/ESTADO.md        estado ítem por ítem: qué hay y qué falta
 ├── LICENSE.txt           licencia propietaria (Oscar Riveros, 2026)
@@ -201,11 +201,11 @@ Formal mathematics library verified by the Lean 4 kernel.
 
 | metric | value |
 |---|---|
-| modules | 45 |
-| lines of Lean | 25 774 |
-| theorems and lemmas | 1 356 |
-| definitions | 388 |
-| declarations audited with `#print axioms` | 1 503 (1 441 in `verify/check_axioms.lean` + 62 from the two analytic audits) |
+| modules | 46 |
+| lines of Lean | 26 163 |
+| theorems and lemmas | 1 386 |
+| definitions | 390 |
+| declarations audited with `#print axioms` | 1 535 (1 473 in `verify/check_axioms.lean` + 62 from the two analytic audits) |
 | axioms that appear | `propext`, `Classical.choice`, `Quot.sound` (the three standard Lean axioms) |
 | toolchain | `leanprover/lean4:v4.37.1` |
 | version | `v0.1.0` |
@@ -328,9 +328,9 @@ Details are in [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ```
 .
-├── Riveros.lean          root: imports the 45 modules
-├── Riveros/              45 modules (25 774 lines, 1 356 theorems, 388 definitions)
-├── verify/               3 axiom audits (1 503 #print axioms) + CubeDiff sweeps
+├── Riveros.lean          root: imports the 46 modules
+├── Riveros/              46 modules (26 163 lines, 1 386 theorems, 390 definitions)
+├── verify/               3 axiom audits (1 535 #print axioms) + CubeDiff sweeps
 ├── figures/              map of the work (TikZ + PDF + PNG, es/en)
 ├── docs/ESTADO.md        item-by-item status: what's in, what's missing
 ├── LICENSE.txt           proprietary license (Oscar Riveros, 2026)

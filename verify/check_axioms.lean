@@ -39,6 +39,7 @@ import Riveros.Trans
 import Riveros.Mux
 import Riveros.Dispatch
 import Riveros.BranchControl3
+import Riveros.Wf
 
 /-!
 # AuditorÃ­a de axiomas
@@ -1580,3 +1581,35 @@ estÃ¡ ordenado por mÃ³dulo, de la etapa 1 (ecuaciÃ³n SAT) a la etapa 4b-3 
 #print axioms Riveros.Cx.brEndBlock_length
 #print axioms Riveros.Cx.endMuxVar
 #print axioms Riveros.Cx.endCondVar
+#print axioms Riveros.Cx.bound_val_le
+#print axioms Riveros.Cx.wf_next
+#print axioms Riveros.Cx.wf_reset
+#print axioms Riveros.Cx.wf_readBitToOut
+#print axioms Riveros.Cx.wf_readBitNext
+#print axioms Riveros.Cx.wf_orReadNext
+#print axioms Riveros.Cx.wf_auxHeadToOut
+#print axioms Riveros.Cx.wf_witNext
+#print axioms Riveros.Cx.wf_resetW
+#print axioms Riveros.Cx.wf_witBitToFlag
+#print axioms Riveros.Cx.wf_readBitToFlag
+#print axioms Riveros.Cx.wf_flagTrue
+#print axioms Riveros.Cx.wf_flagFalse
+#print axioms Riveros.Cx.wf_accFalse
+#print axioms Riveros.Cx.wf_orAccWitBit
+#print axioms Riveros.Cx.wf_orAccNotWitBit
+#print axioms Riveros.Cx.wf_andOutAcc
+#print axioms Riveros.Cx.wf_outTrue
+#print axioms Riveros.Cx.wf_outFalse
+#print axioms Riveros.Cx.wf_flipOut
+#print axioms Riveros.Cx.wf_outAndFlag
+#print axioms Riveros.Cx.wf_br
+#print axioms Riveros.Cx.wf_jmp
+#print axioms Riveros.Cx.wf_enter
+#print axioms Riveros.Cx.wf_enterB
+#print axioms Riveros.Cx.wf_loopStep
+#print axioms Riveros.Cx.RoomOp
+#print axioms Riveros.Cx.Room
+#print axioms Riveros.Cx.wf_stepI
+#print axioms Riveros.Cx.wf_reachI
+#print axioms Riveros.Cx.rowOK_stepI
+#print axioms Riveros.Cx.decCfg_step
