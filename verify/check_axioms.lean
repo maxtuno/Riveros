@@ -40,6 +40,7 @@ import Riveros.Mux
 import Riveros.Dispatch
 import Riveros.BranchControl3
 import Riveros.Wf
+import Riveros.ClauseShift
 
 /-!
 # AuditorÃ­a de axiomas
@@ -1613,3 +1614,35 @@ estÃ¡ ordenado por mÃ³dulo, de la etapa 1 (ecuaciÃ³n SAT) a la etapa 4b-3 
 #print axioms Riveros.Cx.wf_reachI
 #print axioms Riveros.Cx.rowOK_stepI
 #print axioms Riveros.Cx.decCfg_step
+#print axioms Riveros.Cx.CnfLitsLt
+#print axioms Riveros.Cx.CnfLitsLt_mono
+#print axioms Riveros.Cx.prefClauses_litsLt
+#print axioms Riveros.Cx.topClauses_litsLt
+#print axioms Riveros.Cx.padClauses_litsLt
+#print axioms Riveros.Cx.tailClauses_litsLt
+#print axioms Riveros.Cx.formClauses_litsLt
+#print axioms Riveros.Cx.shiftCl
+#print axioms Riveros.Cx.shiftCnf
+#print axioms Riveros.Cx.CnfLitsLt_shiftCl
+#print axioms Riveros.Cx.CnfLitsLt_shiftCnf
+#print axioms Riveros.Cx.clTrueAt
+#print axioms Riveros.Cx.cnfSatAt
+#print axioms Riveros.Cx.litHolds_shiftCl
+#print axioms Riveros.Cx.clTrue_shiftCl
+#print axioms Riveros.Cx.cnfSat_shiftCnf
+#print axioms Riveros.Cx.clTrueAt_eq_readBits
+#print axioms Riveros.Cx.cnfSatAt_eq_cnfSat_readBits
+#print axioms Riveros.Cx.rowAt
+#print axioms Riveros.Cx.rowAt_length
+#print axioms Riveros.Cx.cnfSatAt_formClauses
+#print axioms Riveros.Cx.cnfSatAt_formClauses_iff
+#print axioms Riveros.Cx.rowsCnf
+#print axioms Riveros.Cx.cnfSat_rowsCnf
+#print axioms Riveros.Cx.rowsCnf_litsLt
+#print axioms Riveros.Cx.readBits_zero_self
+#print axioms Riveros.Cx.readBits_append_right
+#print axioms Riveros.Cx.wordClauses
+#print axioms Riveros.Cx.clTrue_single_lit
+#print axioms Riveros.Cx.wordClauses_sat
+#print axioms Riveros.Cx.readBits_eq_of_agree
+#print axioms Riveros.Cx.rowOK_of_wordClauses

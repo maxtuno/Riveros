@@ -6,6 +6,7 @@ import Riveros.BranchControl
 import Riveros.BranchControl2
 import Riveros.BranchControl3
 import Riveros.Wf
+import Riveros.ClauseShift
 import Riveros.BranchMux
 import Riveros.BranchTape
 import Riveros.Builder
